@@ -39,6 +39,8 @@ export interface Translation {
   };
   hero: {
     eyebrow: string;
+    /** Keyword-bearing <h1> for search relevance; the poetic line stays as subtitle. */
+    h1: string;
     headingPrimary: string;
     headingAccent: string;
     subheading: string;
@@ -58,6 +60,8 @@ export interface Translation {
     typeValue: string;
     ratingLabel: string;
     ratingValue: string;
+    /** Source + check date note rendered under the rating snapshot. */
+    ratingNote: string;
     hoursLabel: string;
     hoursValue: string;
     addressLabel: string;
@@ -238,7 +242,7 @@ export const translations: Record<Locale, Translation> = {
       attractionDescription: 'A Spanish-built triangular stone fortress in Cebu City, Philippines, dating back to 1738, now home to a garden and museum.',
       attractionType: 'Fortress',
       ratingValue: '4.2',
-      reviewCount: '8047'
+      reviewCount: '8098'
     },
     nav: {
       skipToContent: 'Skip to content',
@@ -255,6 +259,7 @@ export const translations: Record<Locale, Translation> = {
     },
     hero: {
       eyebrow: 'Fuerte de San Pedro · Cebu City',
+      h1: 'Fort San Pedro Cebu – Entrance Fee, Opening Hours & History',
       headingPrimary: 'Stone, sea,',
       headingAccent: 'and history.',
       subheading: 'A compact triangular stone fort on the edge of Plaza Independencia—a powerful starting point for your heritage walk through downtown Cebu.',
@@ -273,7 +278,8 @@ export const translations: Record<Locale, Translation> = {
       typeLabel: 'Type',
       typeValue: 'Fortress',
       ratingLabel: 'Rating',
-      ratingValue: '4.2 · 8,047 reviews',
+      ratingValue: '4.2 · 8,098 reviews',
+      ratingNote: 'Google Maps rating · checked October 2026',
       hoursLabel: 'Hours',
       hoursValue: '08:00 – 17:00',
       addressLabel: 'Address',
@@ -303,9 +309,9 @@ export const translations: Record<Locale, Translation> = {
       title: 'Before you step through the gate.',
       ticketLabel: 'Ticket / admission',
       ticketRegularNote: '₱40 for students and senior citizens per the current published city fee proposal retaining existing basic rates. Bring a valid ID for the discounted rate.',
-      ticketTip: 'Note: fees may change; always confirm at the entrance on the day of your visit.',
+      ticketTip: 'Fee levels are reported in local news (checked October 2026); they may change — always confirm at the entrance on the day of your visit.',
       hoursLabel: 'Hours',
-      hoursNote: 'Current listing: daily. Holidays, events, and maintenance may affect availability.',
+      hoursNote: 'Current listing: daily, 8:00 AM–5:00 PM (checked October 2026). Holidays, events, and maintenance may affect availability.',
       stayLabel: 'Stay',
       stayUnit: 'minutes',
       stayNote: 'Sufficient for the courtyard, wall walk, cannons, and displays; add more time if you enjoy history or photography.',
@@ -423,7 +429,7 @@ export const translations: Record<Locale, Translation> = {
         { name: 'Philippines Department of Tourism', url: 'https://beta.tourism.gov.ph/', label: 'Philippines Official Tourism Portal' },
         { name: 'Cebu City Government', url: 'https://www.cebucity.gov.ph/', label: 'Cebu City official website' },
         { name: 'National Museum of the Philippines', url: 'https://www.nationalmuseum.gov.ph/', label: 'National Museum official website' },
-        { name: 'Fort San Pedro on Google Maps', url: 'https://maps.app.goo.gl/MdpB9LcfKuXbGCmk8', label: 'View listing & reviews' }
+        { name: 'Fort San Pedro on Google Maps', url: 'https://maps.app.goo.gl/6fjF8nk4AbeGTdsB6', label: 'View listing & reviews' }
       ]
     },
     faq: {
@@ -490,7 +496,7 @@ export const translations: Record<Locale, Translation> = {
       attractionDescription: 'Isang triangular na stone fortress na itinayo ng mga Espanyol sa Lungsod ng Cebu, Pilipinas, mula pa noong 1738, na ngayon ay may hardin at museo.',
       attractionType: 'Kuta (Fortress)',
       ratingValue: '4.2',
-      reviewCount: '8047'
+      reviewCount: '8098'
     },
     nav: {
       skipToContent: 'Laktawan patungo sa nilalaman',
@@ -507,6 +513,7 @@ export const translations: Record<Locale, Translation> = {
     },
     hero: {
       eyebrow: 'Kuta ng San Pedro · Lungsod ng Cebu',
+      h1: 'Fort San Pedro Cebu: Bayad sa Pagpasok, Oras at Kasaysayan',
       headingPrimary: 'Bato, dagat,',
       headingAccent: 'at kasaysayan.',
       subheading: 'Isang compact na tatsulok na stone fort sa gilid ng Plaza Independencia—isang matibay na simula para sa iyong heritage walk sa downtown Cebu.',
@@ -525,7 +532,8 @@ export const translations: Record<Locale, Translation> = {
       typeLabel: 'Uri',
       typeValue: 'Kuta',
       ratingLabel: 'Rating',
-      ratingValue: '4.2 · 8,047 review',
+      ratingValue: '4.2 · 8,098 review',
+      ratingNote: 'Rating sa Google Maps · napanood ng Oktubre 2026',
       hoursLabel: 'Oras',
       hoursValue: '08:00 – 17:00',
       addressLabel: 'Address',
@@ -555,9 +563,9 @@ export const translations: Record<Locale, Translation> = {
       title: 'Bago ka pumasok sa tarangkahan.',
       ticketLabel: 'Tiket / bayad',
       ticketRegularNote: '₱40 para sa mga estudyante at senior citizen ayon sa kasalukuyang nailathalang city fee proposal na nagpapanatili ng umiiral na batayang halaga. Magdala ng valid ID para sa may diskwentong halaga.',
-      ticketTip: 'Paunawa: maaaring magbago ang bayad; laging kumpirmahin sa pasukan sa araw ng iyong pagbisita.',
+      ticketTip: 'Ang bayad ay mula sa mga lokal na balita (ni-check noong Oktubre 2026); maaaring magbago — laging kumpirmahin sa pasukan sa araw ng iyong pagbisita.',
       hoursLabel: 'Oras',
-      hoursNote: 'Kasalukuyang listahan: araw-araw. Maaaring maapektuhan ng mga holiday, event, at maintenance.',
+      hoursNote: 'Kasalukuyang listahan: araw-araw, 8:00 AM–5:00 PM (ni-check noong Oktubre 2026). Maaaring maapektuhan ng mga holiday, event, at maintenance.',
       stayLabel: 'Tagal',
       stayUnit: 'minuto',
       stayNote: 'Sapat para sa courtyard, wall walk, mga kanyon, at display; dagdagan ang oras kung mahilig ka sa kasaysayan o potograpiya.',
@@ -675,7 +683,7 @@ export const translations: Record<Locale, Translation> = {
         { name: 'Philippines Department of Tourism', url: 'https://beta.tourism.gov.ph/', label: 'Opisyal na tourism portal ng Pilipinas' },
         { name: 'Cebu City Government', url: 'https://www.cebucity.gov.ph/', label: 'Opisyal na website ng Lungsod ng Cebu' },
         { name: 'National Museum of the Philippines', url: 'https://www.nationalmuseum.gov.ph/', label: 'Opisyal na website ng National Museum' },
-        { name: 'Fort San Pedro sa Google Maps', url: 'https://maps.app.goo.gl/MdpB9LcfKuXbGCmk8', label: 'Tingnan ang listing at mga review' }
+        { name: 'Fort San Pedro sa Google Maps', url: 'https://maps.app.goo.gl/6fjF8nk4AbeGTdsB6', label: 'Tingnan ang listing at mga review' }
       ]
     },
     faq: {
@@ -741,7 +749,7 @@ export const translations: Record<Locale, Translation> = {
       attractionDescription: '1738年に石造りで再建された、セブ市のスペイン植民地時代の要塞。現在は庭園と小さな博物館が公開されています。',
       attractionType: '要塞',
       ratingValue: '4.2',
-      reviewCount: '8047'
+      reviewCount: '8098'
     },
     nav: {
       skipToContent: '本文へスキップ',
@@ -758,6 +766,7 @@ export const translations: Record<Locale, Translation> = {
     },
     hero: {
       eyebrow: 'フォート・サン・ペドロ · セブ市',
+      h1: 'サンペドロ要塞（セブ島）｜入場料・営業時間・歴史',
       headingPrimary: '石、海、',
       headingAccent: 'そして歴史。',
       subheading: 'プラザ・インデペンデンシアのほとりにたたずむ、コンパクトな三角形状の石造り要塞。セブ市中心部のヘリテージウォークは、ここから始まります。',
@@ -776,7 +785,8 @@ export const translations: Record<Locale, Translation> = {
       typeLabel: '種類',
       typeValue: '要塞',
       ratingLabel: '評価',
-      ratingValue: '4.2 · 8,047件のレビュー',
+      ratingValue: '4.2 · 8,098件のレビュー',
+      ratingNote: 'Googleマップの評価 · 2026年10月確認',
       hoursLabel: '営業時間',
       hoursValue: '08:00 – 17:00',
       addressLabel: '住所',
@@ -806,9 +816,9 @@ export const translations: Record<Locale, Translation> = {
       title: '門をくぐる前に。',
       ticketLabel: '入場料',
       ticketRegularNote: '現在報じられている一般入場料は₱50、学生とシニアは₱40です。割引を受けるには身分証明書をご持参ください。',
-      ticketTip: '※料金は変更される場合があります。当日、入口で必ずご確認ください。',
+      ticketTip: '※料金は地元報道に基づく情報です（2026年10月確認）。変更される場合がありますので、当日は入口で必ずご確認ください。',
       hoursLabel: '営業時間',
-      hoursNote: '現在の案内は毎日営業です。祝日、イベント、メンテナンスにより変更される場合があります。',
+      hoursNote: '現在の案内は毎日8:00〜17:00です（2026年10月確認）。祝日、イベント、メンテナンスにより変更される場合があります。',
       stayLabel: '滞在時間',
       stayUnit: '分',
       stayNote: '中庭、城壁の遊歩道、大砲、展示を回るのに十分な時間です。歴史や写真がお好きな方は、さらに時間をみてください。',
@@ -926,7 +936,7 @@ export const translations: Record<Locale, Translation> = {
         { name: 'フィリピン観光省', url: 'https://beta.tourism.gov.ph/', label: 'フィリピン公式観光ポータル' },
         { name: 'セブ市政府', url: 'https://www.cebucity.gov.ph/', label: 'セブ市公式サイト' },
         { name: 'フィリピン国立博物館', url: 'https://www.nationalmuseum.gov.ph/', label: '国立博物館 公式サイト' },
-        { name: 'Googleマップのサンペドロ要塞', url: 'https://maps.app.goo.gl/MdpB9LcfKuXbGCmk8', label: '掲載情報とレビューを見る' }
+        { name: 'Googleマップのサンペドロ要塞', url: 'https://maps.app.goo.gl/6fjF8nk4AbeGTdsB6', label: '掲載情報とレビューを見る' }
       ]
     },
     faq: {
@@ -945,7 +955,9 @@ export const translations: Record<Locale, Translation> = {
         { q: 'ガイドツアーはありますか？', a: '定期開催のガイドツアーは確認されていません。園内には解説パネルがあり、展示は自由に見学できます。団体で訪問する場合は、事前にセブ市の観光窓口に問い合わせるとよいでしょう。' },
         { q: '婚礼写真や前撮りの撮影はできますか？', a: '通常の撮影は概ね可能ですが、三脚、道具、照明機材の持ち込みや本格的な撮影には管理者の許可が必要で、追加料金が発生する場合があります。撮影日の前に入口でご相談ください。' },
         { q: '要塞の近くで他に何ができますか？', a: 'サンペドロ要塞はコンパクトなヘリテージ回廊の中にあります。門のすぐ外がプラザ・インデペンデンシアで、マゼランクロス、サント・ニーニョ・バシリカ、セブ・メトロポリタン大聖堂、フィリピン国立博物館セブ館へはいずれも徒歩で行けます。' },
-        { q: 'サンペドロ要塞の歴史を教えてください。', a: '1565年にミゲル・ロペス・デ・レガスピが築いた最初のスペイン入植地を守る木造の防御施設として始まり、1738年ごろに三つの稜堡を持つ三角形状のサンゴ石の要塞として再建されました。その後は駐屯地、一時的に市営動物園として使われ、現在は庭園と博物館として公開されています。' }
+        { q: 'サンペドロ要塞の歴史を教えてください。', a: '1565年にミゲル・ロペス・デ・レガスピが築いた最初のスペイン入植地を守る木造の防御施設として始まり、1738年ごろに三つの稜堡を持つ三角形状のサンゴ石の要塞として再建されました。その後は駐屯地、一時的に市営動物園として使われ、現在は庭園と博物館として公開されています。' },
+        { q: '入場料の割引は誰が受けられますか？', a: '現在報じられている割引の対象は学生とシニアで、いずれも有効な身分証明書の提示が必要です（一般₱50、割引₱40）。支払いは現金が基本なので、小額紙幣を用意しておくとスムーズです。料金は変更される可能性があるため、当日に入口でご確認ください。' },
+        { q: 'サンペドロ要塞の歴史をもっと詳しく知るには？', a: '当サイトの歴史ガイドでは、1565年の初期防衛施設、1738年頃の石造りの要塞、三つの稜堡の構造、米領時代と第二次世界大戦、そして現代の保存までを、史料と伝説を区別して解説しています。' }
       ]
     },
     footer: {
@@ -992,7 +1004,7 @@ export const translations: Record<Locale, Translation> = {
       attractionDescription: '宿霧市的西班牙殖民時期堡壘，1738 年以珊瑚石重建為三角形要塞，現開放為花園與小型博物館。',
       attractionType: '堡壘',
       ratingValue: '4.2',
-      reviewCount: '8047'
+      reviewCount: '8098'
     },
     nav: {
       skipToContent: '跳至主要內容',
@@ -1009,6 +1021,7 @@ export const translations: Record<Locale, Translation> = {
     },
     hero: {
       eyebrow: '聖佩德羅堡 · 宿霧市',
+      h1: '宿霧聖佩德羅堡｜門票、開放時間與歷史',
       headingPrimary: '石牆、海風、',
       headingAccent: '與四百年歷史。',
       subheading: '座落於獨立廣場旁的三角形石造堡壘，是走讀宿霧老城區最理想的起點。',
@@ -1027,7 +1040,8 @@ export const translations: Record<Locale, Translation> = {
       typeLabel: '類型',
       typeValue: '堡壘',
       ratingLabel: '評分',
-      ratingValue: '4.2 · 8,047 則評論',
+      ratingValue: '4.2 · 8,098 則評論',
+      ratingNote: 'Google 地圖評分 · 2026 年 10 月核對',
       hoursLabel: '開放時間',
       hoursValue: '08:00 – 17:00',
       addressLabel: '地址',
@@ -1057,9 +1071,9 @@ export const translations: Record<Locale, Translation> = {
       title: '走進城門之前。',
       ticketLabel: '門票',
       ticketRegularNote: '目前當地報導的全票為 ₱50，學生與長者為 ₱40。享優惠票請攜帶有效證件。',
-      ticketTip: '提醒：票價可能調整，請於參觀當天在入口再次確認。',
+      ticketTip: '票價資訊來自當地報導（2026 年 10 月核對），可能調整——請於參觀當天在入口再次確認。',
       hoursLabel: '開放時間',
-      hoursNote: '目前公告為每日開放，但假日、活動或維護期間可能調整。',
+      hoursNote: '目前公告為每日 8:00–17:00（2026 年 10 月核對）。假日、活動或維護期間可能調整。',
       stayLabel: '停留時間',
       stayUnit: '分鐘',
       stayNote: '足以走完中庭、城牆步道、古砲與展覽；喜歡歷史或攝影的話可以多留一些時間。',
@@ -1177,7 +1191,7 @@ export const translations: Record<Locale, Translation> = {
         { name: '菲律賓觀光部', url: 'https://beta.tourism.gov.ph/', label: '菲律賓官方觀光入口網站' },
         { name: '宿霧市政府', url: 'https://www.cebucity.gov.ph/', label: '宿霧市官方網站' },
         { name: '菲律賓國家博物館', url: 'https://www.nationalmuseum.gov.ph/', label: '國家博物館官方網站' },
-        { name: 'Google 地圖上的聖佩德羅堡', url: 'https://maps.app.goo.gl/MdpB9LcfKuXbGCmk8', label: '查看商家資訊與評論' }
+        { name: 'Google 地圖上的聖佩德羅堡', url: 'https://maps.app.goo.gl/6fjF8nk4AbeGTdsB6', label: '查看商家資訊與評論' }
       ]
     },
     faq: {

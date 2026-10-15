@@ -42,7 +42,7 @@ export const articles: Article[] = [
     image: '/images/fort-san-pedro-courtyard.jpg',
     imageAltKey: 'courtyardAlt',
     datePublished: '2026-09-19',
-    dateModified: '2026-09-19',
+    dateModified: '2026-10-15',
     translations: {
       en: {
         slug: 'things-to-do-near-fort-san-pedro',
@@ -73,6 +73,14 @@ export const articles: Article[] = [
             paragraphs: [
               'Three to four hours covers the fort plus the heritage core at a relaxed pace. If you only have a morning, do Fort San Pedro, Plaza Independencia, Magellan’s Cross and the Basilica — that cluster alone takes about two hours.',
               'Adding the National Museum and Casa Gorordo turns it into a half day. Do not try to schedule exact transfer times between stops: downtown Cebu is dense, and crossings, queues and the heat will decide the pace.'
+            ]
+          },
+          {
+            heading: 'A suggested walking order',
+            paragraphs: [
+              'The stops above are listed by theme, but geography has its own logic. This order keeps every leg short and avoids doubling back:',
+              '1. Fort San Pedro (45–90 min, start at opening time) → 2. Plaza Independencia (10 min, right outside the gate) → 3. Magellan’s Cross (5 min walk) → 4. Basilica Minore del Santo Niño (15–30 min) → 5. Cebu Metropolitan Cathedral (5 min detour from the Basilica) → 6. National Museum of the Philippines – Cebu (5 min, on A. Pigafetta Street) → 7. Casa Gorordo Museum (15 min into the Parián district) → 8. Parián and Colon Street (20–30 min, the historic spine) → 9. Downtown eateries and carinderias (lunch or a snack break) → 10. The seafront and Pier 1 area (15–20 min, closing the loop at the coastline the fort was built to watch).',
+              'If you reverse the route, the museum and Casa Gorordo still work first thing — the seafront is simply the most natural place to end, because you can pick up a taxi or Grab there for the ride back to your hotel.'
             ]
           },
           {
@@ -134,6 +142,14 @@ export const articles: Article[] = [
             ]
           },
           {
+            heading: 'Iminumungkahing pagkakasunod-sunod ng paglakad',
+            paragraphs: [
+              'Ang mga hinto sa itaas ay nakalista ayon sa tema, ngunit ang heograpiya ay may sariling lohika. Ang pagkakasunod na ito ay panatilihing maikli ang bawat segment at umiiwas sa pagbalik-balik:',
+              '1. Fort San Pedro (45–90 min, simula sa opening time) → 2. Plaza Independencia (10 min, sa labas mismo ng tarangkahan) → 3. Magellan’s Cross (5 min na lakad) → 4. Basilica Minore del Santo Niño (15–30 min) → 5. Cebu Metropolitan Cathedral (5 min na detour mula sa Basilica) → 6. National Museum of the Philippines – Cebu (5 min, nasa A. Pigafetta Street) → 7. Casa Gorordo Museum (15 min papuntang distrito ng Parián) → 8. Parián at Colon Street (20–30 min, ang makasaysayang gulugod) → 9. Mga kainan at carinderia sa downtown (tanghalian o meryenda) → 10. Baywalk at lugar ng Pier 1 (15–20 min, pagtatapos sa baybaying bantayan ng kuta).',
+              'Kung baliktarin ang ruta, gumagana pa rin ang museo at Casa Gorordo bilang unang hinto — ang seafront ay lamang ang pinaka-natural na pagtatapos, dahil doon makakakuha ng taxi o Grab pauwi sa hotel.'
+            ]
+          },
+          {
             heading: 'Mga praktikal na tip sa paglakad',
             paragraphs: [
               'Simulan nang maaga. Limitado ang lilim sa heritage core at ang init sa tanghali ang pangunahing dahilan kung bakit pinapaikli ng mga tao ang ruta.',
@@ -189,6 +205,14 @@ export const articles: Article[] = [
             paragraphs: [
               '要塞とヘリテージ地区をゆったり回るなら3〜4時間が目安です。午前中しかない場合は、サンペドロ要塞、プラザ・インデペンデンシア、マゼランクロス、バシリカに絞ってください。このまとまりだけで約2時間です。',
               '国立博物館とカサ・ゴロルドを足すと半日になります。各スポット間の正確な移動時間は見込まないでください。ダウンタウン・セブは密度が高く、横断、行列、暑さがペースを決めます。'
+            ]
+          },
+          {
+            heading: 'おすすめの徒歩ルート順',
+            paragraphs: [
+              '上のスポット一覧はテーマ順に並べていますが、地理には別の論理があります。この順序なら各区間が短く、引き返しも避けられます。',
+              '1. サンペドロ要塞（45〜90分、開園直後がねらい目）→ 2. プラザ・インデペンデンシア（10分、門のすぐ外）→ 3. マゼランクロス（徒歩5分）→ 4. サント・ニーニョ・バシリカ（15〜30分）→ 5. セブ・メトロポリタン大聖堂（バシリカから徒歩5分の寄り道）→ 6. フィリピン国立博物館 セブ館（徒歩5分、A. Pigafetta Street）→ 7. カサ・ゴロルド博物館（パリアン地区へ徒歩15分）→ 8. パリアン地区とコロン・ストリート（20〜30分、歴史の背骨）→ 9. ダウンタウンの食堂とカリンデリア（昼食または軽食）→ 10. 海岸沿いとピエール1周辺（15〜20分、要塞が見守った海岸でループを締める）。',
+              '逆順にしても、最初に博物館とカサ・ゴロルドを回る構成は成立します。最後に海側が最も自然な終点です——ホテルへのタクシーやGrabもそこで拾いやすいからです。'
             ]
           },
           {
@@ -250,6 +274,14 @@ export const articles: Article[] = [
             ]
           },
           {
+            heading: '建議步行順序',
+            paragraphs: [
+              '上面的景點清單依主題排列，但地理有它自己的邏輯。依照這個順序，每一段路都短，也不用重複走回頭路：',
+              '1. 聖佩德羅堡（45–90 分鐘，建議開園時抵達）→ 2. 獨立廣場（10 分鐘，就在城門外）→ 3. 麥哲倫十字架（步行 5 分鐘）→ 4. 聖嬰聖殿（15–30 分鐘）→ 5. 宿霧主教座堂（從聖殿步行 5 分鐘的繞路）→ 6. 菲律賓國家博物館宿霧分館（步行 5 分鐘，位於 A. Pigafetta Street）→ 7. 哥羅多故居博物館（前往 Parián 區步行 15 分鐘）→ 8. Parián 區與 Colon Street（20–30 分鐘，老城的商業動脈）→ 9. 市中心餐館與 carinderia（午餐或點心時間）→ 10. 海岸線與第一碼頭一帶（15–20 分鐘，在堡壘當年守望的海岸收尾）。',
+              '若把順序反過來，先走博物館與哥羅多故居也一樣成立——海邊只是最自然的終點：從那裡搭計程車或 Grab 回飯店都方便。'
+            ]
+          },
+          {
             heading: '步行實用建議',
             paragraphs: [
               '早點出發。古蹟核心遮蔭有限，正午的炎熱是多數人把行程縮短的主因。',
@@ -283,7 +315,7 @@ export const articles: Article[] = [
     image: '/images/fort-san-pedro-entrance.jpg',
     imageAltKey: 'entranceAlt',
     datePublished: '2026-09-19',
-    dateModified: '2026-09-19',
+    dateModified: '2026-10-15',
     translations: {
       en: {
         slug: 'fort-san-pedro-entrance-fee-guide',
@@ -299,6 +331,14 @@ export const articles: Article[] = [
             paragraphs: [
               'The regular entrance fee currently reported is ₱50. Students and senior citizens pay ₱40, and you will need a valid ID to claim the discounted rate.',
               'The ticket covers the courtyard, the wall walk, the vintage cannons and the small museum inside the fort. There is no separate museum charge reported. Bring cash in small bills — this is a cash-first ticket window.'
+            ]
+          },
+          {
+            heading: 'Where these prices and hours come from',
+            paragraphs: [
+              'The ₱50 regular and ₱40 student/senior figures are the currently reported values, drawn from local news coverage of the fort’s admission rates; the 8:00 AM–5:00 PM daily schedule follows the current listing. Both were last checked in October 2026.',
+              'Fort San Pedro is a city-managed heritage site rather than a nationally ticketed attraction, so there is no single official online ticketing page. Treat the figures on this page as the working default and confirm at the gate before you pay.',
+              'Discount eligibility: students and senior citizens pay the reduced rate with a valid ID. Other categories (for example children or group rates) are not published here — ask at the entrance on the day of your visit.'
             ]
           },
           {
@@ -362,6 +402,14 @@ export const articles: Article[] = [
             ]
           },
           {
+            heading: 'Saan galing ang mga halaga at oras na ito',
+            paragraphs: [
+              'Ang ₱50 regular at ₱40 estudyante/senior ay ang kasalukuyang iniuulat na halaga, mula sa lokal na balita tungkol sa bayad sa pagpasok ng kuta; ang 8:00 AM–5:00 PM araw-araw ay ayon sa kasalukuyang listahan. Huling na-check noong Oktubre 2026.',
+              'Ang Fort San Pedro ay isang city-managed na heritage site, hindi isang nationally ticketed na atraksyon, kaya walang iisang opisyal na online ticketing page. Ituring ang mga numerong ito bilang default at kumpirmahin sa tarangkahan bago magbayad.',
+              'Para sa diskwento: ang mga estudyante at senior citizen ay may mababang halaga kung may valid ID. Ang ibang kategorya (halimbawa, bata o grupo) ay hindi nailathala dito — magtanong sa pasukan sa araw ng iyong pagbisita.'
+            ]
+          },
+          {
             heading: 'Oras ng pagbubukas at pinakamagandang oras ng pagbisita',
             paragraphs: [
               'Ang kasalukuyang listahan ay 8:00 AM hanggang 5:00 PM, araw-araw. Maaaring magbago ito dahil sa mga holiday, espesyal na event at maintenance, kaya ituring ang mga oras na ito bilang default, hindi garantiya.',
@@ -419,6 +467,14 @@ export const articles: Article[] = [
             paragraphs: [
               '現在報じられている一般入場料は₱50です。学生とシニアは₱40で、割引を受けるには身分証明書が必要です。',
               'チケットには中庭、城壁の遊歩道、古い大砲、そして要塞内の小さな博物館が含まれます。博物館の別料金は報じられていません。小額紙幣の現金をご用意ください。この窓口は現金が基本です。'
+            ]
+          },
+          {
+            heading: 'これらの料金と営業時間の出典',
+            paragraphs: [
+              '一般₱50、学生・シニア₱40という数値は、地元報道で報じられている現在の入場料に基づきます。毎日8:00〜17:00という営業時間は現在の掲載情報に基づくもので、いずれも2026年10月に確認しました。',
+              'サンペドロ要塞は国の統一格票体系ではなく市が管理するヘリテージサイトです。そのため公式のオンライン券売ページはなく、このページの数値は参考値として扱い、支払い前に入口でご確認ください。',
+              '割引の対象：学生とシニアは有効な身分証明書があれば割引料金が適用されます。子ども料金や団体料金などの詳細はここでは案内していません。訪問当日に入口でお尋ねください。'
             ]
           },
           {
@@ -482,6 +538,14 @@ export const articles: Article[] = [
             ]
           },
           {
+            heading: '這些票價與開放時間的依據',
+            paragraphs: [
+              '全票 ₱50、學生與長者 ₱40 的數字來自當地新聞報導的現行門票價格；每日 8:00–17:00 的開放時間依目前公告資訊整理。兩者皆於 2026 年 10 月核對。',
+              '聖佩德羅堡是由市政府管理的古蹟園區，並非全國統一售票的景點，因此沒有單一官方線上售票頁面。本頁數字請視為參考值，付款前務必在入口確認。',
+              '優惠資格：學生與長者出示有效證件可享優惠票。其他類別（例如兒童或團體票價）此處未公告——請於參觀當天在入口詢問。'
+            ]
+          },
+          {
             heading: '開放時間與最佳參觀時段',
             paragraphs: [
               '目前公告為每日 8:00–17:00。假日、特別活動與維護工程可能調整，請把這個時間視為預設值而非保證。',
@@ -520,6 +584,311 @@ export const articles: Article[] = [
           { q: '門票有包含博物館嗎？', a: '有。目前沒有公告額外的博物館費用，門票即可參觀中庭、城牆、古砲與堡壘內的小型博物館。' },
           { q: '堡壘內有洗手間嗎？', a: '有，堡壘園區內設有公共洗手間。' },
           { q: '裡面可以拍照嗎？', a: '中庭與博物館區域一般可以拍照，但部分展覽可能限制使用閃光燈。請遵守現場告示與工作人員指示。' }
+        ],
+        relatedLabel: '更多指南',
+        updatedLabel: '更新日期',
+        backToGuideLabel: '回到聖佩德羅堡指南'
+      }
+    }
+  },
+  {
+    id: 'fort-san-pedro-history',
+    image: '/images/fort-san-pedro-cannon.jpg',
+    imageAltKey: 'cannonAlt',
+    datePublished: '2026-10-15',
+    dateModified: '2026-10-15',
+    translations: {
+      en: {
+        slug: 'fort-san-pedro-history',
+        title: 'Fort San Pedro History: From 1565 to Today | Cebu',
+        description:
+          'The documented history of Fort San Pedro in Cebu City: the 1565 wooden fort, the 18th-century coral-stone fortress with three bastions, Spanish and American colonial eras, World War II and modern conservation.',
+        h1: 'The History of Fort San Pedro in Cebu City',
+        intro:
+          'Fort San Pedro is the oldest surviving Spanish-era structure in Cebu City and one of the oldest in the Philippines. This page walks through what is documented — the 1565 wooden fort, the 18th-century stone fortress, three centuries of colonial service, World War II and the modern restoration — and separates that record from the stories that have grown around the walls.',
+        sections: [
+          {
+            heading: '1565: the first fort on this site',
+            paragraphs: [
+              'When Miguel López de Legazpi’s expedition arrived in Cebu in 1565 and founded the first permanent Spanish settlement in the Philippines, the new colony needed a defensible core. A simple wooden palisade fort was raised on the site that the stone fort occupies today.',
+              'That first structure no longer survives, but its position mattered: it guarded the anchorage and the young settlement that would grow into Cebu City, at the edge of what is now Plaza Independencia.'
+            ]
+          },
+          {
+            heading: 'The 18th-century stone fortress',
+            paragraphs: [
+              'The wooden defenses were eventually replaced by a fortress in coral stone. The present stone fort is generally dated to 1738, making it one of the oldest surviving Spanish colonial military structures in the country.',
+              'Its defining feature is the triangular plan, with a bastion at each corner: La Concepción, Ignacio de Loyola and San Miguel. The shape is a textbook example of trace italienne-era defensive design — angled walls that let defenders cover every face of the wall with fire, with no dead corners.',
+              'The walls were built from coral stone quarried from nearby waters and set in lime mortar, giving the fort its pale, textured surface. The materials tie the building directly to Cebu’s own coastline.'
+            ]
+          },
+          {
+            heading: 'Spanish garrison to American barracks',
+            paragraphs: [
+              'For most of the Spanish period the fort served as a garrison, watching over the port district that made Cebu the administrative and commercial hub of the region.',
+              'During the Philippine Revolution the fort was taken from its Spanish garrison in 1898, near the end of more than three centuries of colonial rule. When the Americans took over Cebu, the fort was absorbed into the Warwick Barracks complex and continued in military use into the first half of the 20th century.'
+            ]
+          },
+          {
+            heading: 'World War II and the zoo years',
+            paragraphs: [
+              'The fort saw garrison duty again during the Second World War, as Cebu City was occupied and then fought over. Wartime damage left the structure in poor condition.',
+              'After the war, the courtyard was repurposed in a very different way: for a time it housed a small city zoo. Older Cebuano residents still remember that period, and the zoo-era layout explains some of the paths and planting beds visitors see today.'
+            ]
+          },
+          {
+            heading: 'From ruin to landmark: modern restoration',
+            paragraphs: [
+              'In the decades after the zoo years the fort was progressively restored and opened to the public as a garden courtyard, a small museum with Spanish-era artifacts, paintings and memorabilia, and a viewpoint on the old town.',
+              'Today the fort is cared for as a public heritage site rather than a working military one. It is protected under Philippine heritage law alongside structures such as Magellan’s Cross and the Basilica Minore del Santo Niño — a national and local protection, not a UNESCO World Heritage inscription.'
+            ]
+          },
+          {
+            heading: 'Legend versus documented history',
+            paragraphs: [
+              'Local lore says a secret tunnel once ran from the fort toward the Santo Niño church area. No confirmed passage has ever been found, and historians treat it as folklore rather than fact — but the story endures as one of Cebu’s favorite what-ifs.',
+              'Other commonly repeated claims — exact construction crews, hidden treasure, ghost sightings — sit in the same category. This guide sticks to what can be checked: settlement records, the fort’s physical fabric, and the documented sequence of colonial, wartime and civic uses described above.'
+            ]
+          },
+          {
+            heading: 'Sources for this history',
+            items: [
+              { name: 'Philippines Department of Tourism', text: 'beta.tourism.gov.ph — official tourism portal with background on Cebu’s Spanish-era sites.' },
+              { name: 'Cebu City Government', text: 'cebucity.gov.ph — municipal information on downtown heritage structures.' },
+              { name: 'National Museum of the Philippines', text: 'nationalmuseum.gov.ph — national context on Spanish-colonial era structures and artifacts.' },
+              { name: 'Fort San Pedro Google Maps listing', text: 'maps.app.goo.gl/6fjF8nk4AbeGTdsB6 — current visitor information, photos and reviews.' }
+            ]
+          }
+        ],
+        faq: [
+          { q: 'When was Fort San Pedro built?', a: 'The first wooden fort dates to 1565, when the first permanent Spanish settlement in the Philippines was founded in Cebu. The present stone fortress is generally dated to 1738.' },
+          { q: 'Why is Fort San Pedro triangular?', a: 'The triangular plan with a bastion at each corner is a defensive design: it lets defenders cover every face of the walls with fire and eliminates dead corners. The three bastions are named La Concepción, Ignacio de Loyola and San Miguel.' },
+          { q: 'What material was used to build the fort?', a: 'Coral stone quarried from nearby waters, set in lime mortar. The pale, textured walls still show those materials today.' },
+          { q: 'Was Fort San Pedro used during World War II?', a: 'Yes. It saw garrison duty during the war, and wartime damage left the structure in poor condition. After the war the courtyard briefly housed a small city zoo before the fort was restored as a garden and museum.' },
+          { q: 'Is it true there is a secret tunnel under Fort San Pedro?', a: 'No confirmed tunnel has ever been found. The story is local folklore, not documented history, though it remains one of Cebu’s favorite tales.' },
+          { q: 'Is Fort San Pedro a UNESCO World Heritage Site?', a: 'No. The fort is protected under Philippine heritage law as a nationally and locally significant structure, but it has no UNESCO World Heritage inscription.' }
+        ],
+        relatedLabel: 'More guides',
+        updatedLabel: 'Updated',
+        backToGuideLabel: 'Back to the Fort San Pedro guide'
+      },
+      fil: {
+        slug: 'kasaysayan-ng-fort-san-pedro',
+        title: 'Kasaysayan ng Fort San Pedro: Mula 1565 Hanggang Ngayon',
+        description:
+          'Ang nakatalang kasaysayan ng Fort San Pedro sa Lungsod ng Cebu: ang 1565 na kutang kahoy, ang ika-18 siglong kuta ng batong-koral na may tatlong balwarte, panahon ng Espanya at Amerika, Ikalawang Digmaang Pandaigdig at modernong pagpapanatili.',
+        h1: 'Ang Kasaysayan ng Fort San Pedro sa Lungsod ng Cebu',
+        intro:
+          'Ang Fort San Pedro ang pinakamatandang natirang istrukturang Spanish-era sa Lungsod ng Cebu at isa sa pinakamatanda sa Pilipinas. Nililista ng pahinang ito ang nakatala—ang 1565 na kutang kahoy, ang ika-18 siglong kutang bato, tatlong siglo ng kolonyal na paggamit, Ikalawang Digmaang Pandaigdig at modernong pagpapanumbalik—at hinihiwalay ang tala mula sa mga kuwentong umikot sa mga pader.',
+        sections: [
+          {
+            heading: '1565: ang unang kuta sa lugar na ito',
+            paragraphs: [
+              'Nang dumating ang ekspedisyon ni Miguel López de Legazpi sa Cebu noong 1565 at itinatag ang unang permanenteng Spanish settlement sa Pilipinas, nangangailangan ang bagong kolonya ng depensiblong sentro. Isang simpleng palisadeng kutang kahoy ang itinayo sa lugar na tinutukulan ngayon ng kutang bato.',
+              'Hindi na natirang istrukturang iyon, ngunit mahalaga ang pagkakalagay nito: binabantayan nito ang daungan at ang batang pamayanan na lalong lumaki bilang Lungsod ng Cebu, sa gilid ng tinatawag ngayong Plaza Independencia.'
+            ]
+          },
+          {
+            heading: 'Ang ika-18 siglong kutang bato',
+            paragraphs: [
+              'Ang mga depensang kahoy ay unti-unting pinalitan ng kutang yari sa batong-koral. Ang kasalukuyang kutang bato ay karaniwang itinuturing mula 1738, isa sa mga pinakamatandang natirang istrukturang militar ng panahon ng Espanya sa bansa.',
+              'Ang tampok na katangian nito ay ang tatsulok na disenyo, na may balwarte sa bawat sulok: La Concepción, Ignacio de Loyola at San Miguel. Ang hugis ay klasikong halimbawa ng depensibong disenyo ng panahon ng trace italienne—mga anggulong pader na nagbibigay-daan sa mga depensor na masakop ang bawat mukha ng pader, walang patay na sulok.',
+              'Ang mga pader ay gawa sa batong-koral na mina sa malapit na tubig at inilapat sa lime mortar, na nagbibigay sa kuta ng maputla at teksturadong ibabaw. Ang mga materyal ay direktang nag-uugnay sa dalampasigan ng Cebu.'
+            ]
+          },
+          {
+            heading: 'Mula sa garison ng Espanya sa barracks ng Amerika',
+            paragraphs: [
+              'Sa halos lahat ng panahon ng Espanya, nagsilbi ang kuta bilang garison, binabantayan ang port district na gumawa sa Cebu bilang administratibo at komersyal na sentro ng rehiyon.',
+              'Sa panahon ng Rebolusyong Pilipino, kinuha ng mga rebolusyonaryong pwersa ang kuta mula sa garison ng mga Espanyol noong 1898, sa pagtatapos ng mahigit tatlong siglo ng kolonyal na pamamahala. Nang dumating ang mga Amerikano, isinama ang kuta sa kompleks ng Warwick Barracks at nagpatuloy sa paggamit na militar sa unang kalahati ng ika-20 siglo.'
+            ]
+          },
+          {
+            heading: 'Ikalawang Digmaang Pandaigdig at panahon ng zoo',
+            paragraphs: [
+              'Muling nagamit ang kuta bilang garison noong Ikalawang Digmaang Pandaigdig, habang inokupada at ipinaglaban ang Lungsod ng Cebu. Ang pinsala ng digmaan ay nag-iwan sa istrukturang nasirang kondisyon.',
+              'Pagkatapos ng digmaan, ibang paraan ng paggamit ang ginawa sa courtyard: sa loob ng panahon ay naglalaman ito ng maliit na zoo ng lungsod. Natatandaan pa ng mga nakatatandang Cebuano ang panahong iyon, at ang layout noong panahon ng zoo ang nagpapaliwanag sa ilang landas at hardin na nakikita ngayon ng mga bisita.'
+            ]
+          },
+          {
+            heading: 'Mula sa guho sa landmark: modernong pagpapanumbalik',
+            paragraphs: [
+              'Sa mga dekada pagkatapos ng panahon ng zoo, unti-unting naipasa at binuksan ang kuta sa publiko bilang garden courtyard, maliit na museo na may mga artifact, pintura at memorabilia ng panahon ng Espanya, at tanawin sa lumang bayan.',
+              'Ngayon, inaalagaan ang kuta bilang pampublikong heritage site at hindi na bilang aktibong istrukturang militar. Protektado ito sa ilalim ng batas sa pamana ng Pilipinas kasama ng mga istrukturang tulad ng Magellan’s Cross at Basilica Minore del Santo Niño—proteksyong national at lokal, hindi inscription ng UNESCO.'
+            ]
+          },
+          {
+            heading: 'Alamat kumpara sa nakatalang kasaysayan',
+            paragraphs: [
+              'Ayon sa alamat, dating may secret tunnel na mula sa kuta patungo sa lugar ng Santo Niño church. Walang kumpirmadong daanang natagpuan, at itinuturing ng mga historyador ito bilang alamat kaysa katotohanan—ngunit nananatili ang kuwento bilang isa sa paboritong “paano kung” ng Cebu.',
+              'Ang ibang madadalas na ulit-ulit na mga claim—eksaktong mga manggagawa sa konstruksiyon, nakatagong kayamanan, mga multo—ay nasa parehong kategorya. Ang gabay na ito ay nananatili sa napapatunayan: mga tala ng pamayanan, pisikal na anyo ng kuta, at ang nakatalang pagkakasunod-sunod ng kolonyal, pandigma at sibikang paggamit na inilarawan sa itaas.'
+            ]
+          },
+          {
+            heading: 'Mga pinagmulan ng kasaysayang ito',
+            items: [
+              { name: 'Philippines Department of Tourism', text: 'beta.tourism.gov.ph — opisyal na tourism portal na may background sa mga Spanish-era na lugar sa Cebu.' },
+              { name: 'Cebu City Government', text: 'cebucity.gov.ph — impormasyon ng munisipyo tungkol sa mga heritage structure sa downtown.' },
+              { name: 'National Museum of the Philippines', text: 'nationalmuseum.gov.ph — pambansang konteksto sa mga istrukturang panahon ng kolonyal na Espanya.' },
+              { name: 'Fort San Pedro sa Google Maps', text: 'maps.app.goo.gl/6fjF8nk4AbeGTdsB6 — kasalukuyang impormasyon sa pagbisita, larawan at review.' }
+            ]
+          }
+        ],
+        faq: [
+          { q: 'Kailan itinayo ang Fort San Pedro?', a: 'Ang unang kutang kahoy ay mula 1565, nang itinatag ang unang permanenteng Spanish settlement sa Pilipinas sa Cebu. Ang kasalukuyang kutang bato ay karaniwang itinuturing mula 1738.' },
+          { q: 'Bakit tatsulok ang Fort San Pedro?', a: 'Ang tatsulok na disenyo na may balwarte sa bawat sulok ay depensibong disenyo: nagbibigay-daan sa mga depensor na masakop ang bawat mukha ng pader at inaalis ang mga patay na sulok. Ang tatlong balwarte ay La Concepción, Ignacio de Loyola at San Miguel.' },
+          { q: 'Anong materyal ang ginamit sa pagtatayo ng kuta?', a: 'Batong-koral na mina sa malapit na tubig, inilapat sa lime mortar. Makikita pa rin ngayon ang maputla at teksturadong pader na mula sa mga materyal na ito.' },
+          { q: 'Nagamit ba ang Fort San Pedro noong Ikalawang Digmaang Pandaigdig?', a: 'Oo. Muling nagamit bilang garison noong digmaan, at ang pinsala ng digmaan ay nag-iwan sa istrukturang nasirang kondisyon. Pagkatapos ng digmaan, pansamantalang naging maliit na zoo ng lungsod ang courtyard bago ito naipasa bilang hardin at museo.' },
+          { q: 'Totoo ba ang tunnel sa ilalim ng Fort San Pedro?', a: 'Walang kumpirmadong tunnel na natagpuan. Ang kuwento ay alamat, hindi nakatalang kasaysayan, bagama\'t nananatili itong isa sa paboritong kuwento ng Cebu.' },
+          { q: 'UNESCO World Heritage Site ba ang Fort San Pedro?', a: 'Hindi. Protektado ang kuta sa ilalim ng batas sa pamana ng Pilipinas bilang makabuluhang istrukturang national at lokal, ngunit walang inscription sa UNESCO World Heritage.' }
+        ],
+        relatedLabel: 'Higit pang gabay',
+        updatedLabel: 'Na-update',
+        backToGuideLabel: 'Bumalik sa gabay ng Fort San Pedro'
+      },
+      ja: {
+        slug: 'sanpedoro-yousai-rekishi',
+        title: 'サンペドロ要塞の歴史｜1565年から現在まで',
+        description:
+          'セブ市サンペドロ要塞の歴史を史料でたどる：1565年の木造防御施設、三つの稜堡を持つ18世紀のサンゴ石の要塞、スペイン・米領時代、第二次世界大戦、そして現代の保存まで。',
+        h1: 'セブ市サンペドロ要塞の歴史',
+        intro:
+          'サンペドロ要塞はセブ市に現存する最古のスペイン統治時代の建造物であり、フィリピン全体でも最古級です。このページでは史料で確認できる事柄——1565年の木造の要塞、18世紀の石造りの要塞、3世紀にわたる植民地時代の軍事的利用、第二次世界大戦、現代の修復——をたどり、壁にまつわる伝説と区別して紹介します。',
+        sections: [
+          {
+            heading: '1565年：この地に築かれた最初の要塞',
+            paragraphs: [
+              '1565年にミゲル・ロペス・デ・レガスピの遠征隊がセブに到着し、フィリピン最初の恒久的なスペイン入植地を築いたとき、新しい入植地には防衛可能な中心が必要でした。現在の石造りの要塞がある場所に、簡素な木柵の要塞が築かれました。',
+              'その最初の構造物は現存していませんが、その立地は重要でした。現在のプラザ・インデペンデンシアの縁にあったその地は、やがてセブ市へと発展する入植地とその锚泊地を見守る場所でした。'
+            ]
+          },
+          {
+            heading: '18世紀の石造りの要塞',
+            paragraphs: [
+              '木造の防衛施設は、やがてサンゴ石の要塞に置き換えられました。現在の石造りの要塞は一般に1738年のものとされ、国内に現存するスペイン植民地時代の軍事建造物として最古級です。',
+              '最大の特徴は、三つの角に稜堡を持つ三角形状の平面です。稜堡の名はラ・コンセプシオン、イグナシオ・デ・ロヨラ、サン・ミゲル。この形状は、防御側が壁のすべての面を射撃でカバーでき、死角を作らない、いわゆるイタリア式城郭の要塞に典型的な防御設計です。',
+              '壁は近くの海域で採れたサンゴ石と石灰モルタルで築かれ、要塞に淡く凹凸のある表情を与えています。建材そのものがセブの海岸線と結びついています。'
+            ]
+          },
+          {
+            heading: 'スペインの駐屯地から米軍の兵営へ',
+            paragraphs: [
+              'スペイン統治時代の大部分において、要塞は駐屯地として機能し、セブを地域の行政・商業の中心とした港地区を見守りました。',
+              'フィリピン革命のさなか、1898年にスペイン駐屯軍から革命軍がこの要塞を奪取し、3世紀を超える植民地支配は終わりに向かいました。アメリカがセブを接管すると、要塞はウォリック・バラックス（Warwick Barracks）施設群に組み込まれ、20世紀前半まで軍用に使われ続けました。'
+            ]
+          },
+          {
+            heading: '第二次世界大戦と動物園の時代',
+            paragraphs: [
+              'セブ市が占領と争奪のただ中にあった第二次世界大戦でも、要塞は再び駐屯地として使われ、戦争による損傷で建造物は傷みました。',
+              '戦後、中庭はまったく別の用途に転用されました。一時期、市営の小さな動物園が置かれていたのです。年配のセブ住民はその時代を覚えており、当時の配置が現在訪れる人が見る通路や花壇の名残を説明しています。'
+            ]
+          },
+          {
+            heading: '廃墟からランドマークへ：現代の修復',
+            paragraphs: [
+              '動物園の時代以降、要塞は段階的に修復され、庭の中庭、スペイン統治時代の遺物・絵画・記念品を展示する小さな博物館、そして旧市街を見渡せる場所として一般公開されてきました。',
+              '現在、要塞は現役の軍事施設ではなく公共のヘリテージサイトとして保全されています。マゼランクロスやサント・ニーニョ・バシリカと同様、フィリピンの文化遺産法の下で保護される建造物であり、ユネスコ世界遺産の登録ではありません。'
+            ]
+          },
+          {
+            heading: '伝説と史料の区別',
+            paragraphs: [
+              '地元の言い伝えでは、かつて要塞からサント・ニーニョ教会方面へ秘密の隧道が伸びていたとされます。確認された通路は見つかっておらず、歴史家はこれを事実ではなく伝説として扱います。それでもセブで最も愛される「もしも」のひとつとして語り継がれています。',
+              '建設者の詳細、埋められた財宝、幽霊の目撃など、よく繰り返される主張も同じ範疇です。当ガイドは確認できる事柄——入植の記録、要塞の実物の構造、そして上述の植民地・戦時・市民的利用の記録された経緯——に限定しています。'
+            ]
+          },
+          {
+            heading: 'この歴史の出典',
+            items: [
+              { name: 'フィリピン観光省', text: 'beta.tourism.gov.ph — セブのスペイン統治時代の史跡に関する公式観光ポータル。' },
+              { name: 'セブ市政府', text: 'cebucity.gov.ph — ダウンタウンのヘリテージ建造物に関する市政情報。' },
+              { name: 'フィリピン国立博物館', text: 'nationalmuseum.gov.ph — スペイン植民地時代の建造物と遺物に関する国家的な文脈。' },
+              { name: 'Googleマップのサンペドロ要塞', text: 'maps.app.goo.gl/6fjF8nk4AbeGTdsB6 — 現在の訪問者情報、写真、レビュー。' }
+            ]
+          }
+        ],
+        faq: [
+          { q: 'サンペドロ要塞はいつ建てられましたか？', a: '最初の木造の要塞は1565年、フィリピン最初の恒久的なスペイン入植地がセブに築かれた年に遡ります。現在の石造りの要塞は一般に1738年のものとされています。' },
+          { q: 'なぜサンペドロ要塞は三角形なのですか？', a: '角ごとに稜堡を持つ三角形状は防御設計です。防御側が壁のすべての面を射撃でカバーでき、死角が生まれません。三つの稜堡はラ・コンセプシオン、イグナシオ・デ・ロヨラ、サン・ミゲルと名付けられています。' },
+          { q: '要塞は何で造られましたか？', a: '近くの海域で採れたサンゴ石を石灰モルタルで固めて造られました。現在の淡く凹凸のある壁面にその素材が表れています。' },
+          { q: '第二次世界大戦でサンペドロ要塞は使われましたか？', a: 'はい。戦中は再び駐屯地として使われ、戦争による損傷で建造物は傷みました。戦後、中庭は一時的に市営の小さな動物園となり、その後、庭園と博物館として修復されました。' },
+          { q: 'サンペドロ要塞の地下に秘密の隧道があるという話は本当ですか？', a: '確認された隧道は見つかっていません。この話は史料ではなく地元の伝説です。それでもセブで語り継がれる「もしも」のひとつです。' },
+          { q: 'サンペドロ要塞はユネスコ世界遺産ですか？', a: 'いいえ。要塞はフィリピンの文化遺産法の下で国・地方レベルで重要な建造物として保護されていますが、ユネスコ世界遺産の登録はありません。' }
+        ],
+        relatedLabel: '他のガイド',
+        updatedLabel: '更新日',
+        backToGuideLabel: 'サンペドロ要塞のガイドに戻る'
+      },
+      zh: {
+        slug: 'shengpeideluobao-lishi',
+        title: '聖佩德羅堡的歷史：從 1565 年至今',
+        description:
+          '以史料走讀宿霧市聖佩德羅堡：1565 年的木造防禦工事、擁有三座稜堡的 18 世紀珊瑚石要塞、西班牙與美國殖民時期、第二次世界大戰，以至當代修復與保護。',
+        h1: '宿霧市聖佩德羅堡的歷史',
+        intro:
+          '聖佩德羅堡是宿霧市現存最古老的西班牙時期建築，也是全菲律賓最古老的建築之一。本頁依史料梳理可考的部分——1565 年的木造堡壘、18 世紀的石造要塞、三百年殖民時期的軍事用途、第二次世界大戰與當代修復——並把有據可查的紀錄與圍繞城牆生長的傳說區分開來。',
+        sections: [
+          {
+            heading: '1565 年：此地上最早的堡壘',
+            paragraphs: [
+              '1565 年，米格爾·洛佩斯·德·黎牙實比的遠征隊抵達宿霧，建立菲律賓第一個永久西班牙聚落。新聚落需要一個可防禦的核心，於是在今日石堡所在的位置築起簡易的木柵堡壘。',
+              '最初的木造結構已不復存在，但它的選址至關重要：它守護著後來發展為宿霧市的年輕聚落與船隻停泊處，位置就在今日獨立廣場的邊緣。'
+            ]
+          },
+          {
+            heading: '18 世紀的石造要塞',
+            paragraphs: [
+              '木造防線最終被珊瑚石堡壘取代。現存石堡一般推定建於 1738 年，是菲律賓現存最古老的西班牙殖民時期軍事建築之一。',
+              '它最具辨識度的特徵是三角平面，三個角落各有一座稜堡：La Concepción、Ignacio de Loyola 與 San Miguel。這種形制是義大利式城郭（trace italienne）時代防禦設計的典型——斜牆讓防禦方能以火力覆蓋每一面牆體，不留死角。',
+              '牆體以就近海域開採的珊瑚石拌石灰砂漿砌成，造就堡壘淡色而帶紋理的表面。建材本身就把這座建築與宿霧的海岸線連在一起。'
+            ]
+          },
+          {
+            heading: '從西班牙駐軍到美軍兵營',
+            paragraphs: [
+              '在西班牙統治的大部分時間裡，堡壘作為駐軍地使用，守望著使宿霧成為區域行政與商業樞紐的港區。',
+              '菲律賓革命期間，1898 年革命軍從西班牙駐軍手中奪下堡壘，三百多年的殖民統治接近尾聲。美國接管宿霧後，堡壘被納入 Warwick Barracks 營區，軍務用途一路延續到 20 世紀上半葉。'
+            ]
+          },
+          {
+            heading: '第二次世界大戰與動物園歲月',
+            paragraphs: [
+              '第二次世界大戰期間，宿霧市歷經佔領與爭奪，堡壘再度承擔駐軍任務；戰火造成的損傷使建築年久失修。',
+              '戰後，中庭被賦予截然不同的用途：一度作為宿霧市的小型動物園。較年長的宿霧人仍記得那段歲月，而當年的配置也解釋了今日園區中部分步道與花床的由來。'
+            ]
+          },
+          {
+            heading: '從荒廢到地標：當代修復',
+            paragraphs: [
+              '動物園時代結束後的數十年間，堡壘逐步修復，並以庭園中庭、展示西班牙時期文物、畫作與紀念物的小型博物館，以及俯瞰舊城區的觀景點之姿對外開放。',
+              '今天，堡壘以公共文化資產的身分受到維護，而非運作中的軍事設施。它與麥哲倫十字架、聖嬰聖殿等同受菲律賓文化遺產法保護——屬於國家與地方層級的保護，而非聯合國教科文組織的世界遺產登錄。'
+            ]
+          },
+          {
+            heading: '傳說與史料的分界',
+            paragraphs: [
+              '在地相傳，過去有一條秘密隧道從堡壘通往聖嬰教堂一帶。至今未曾發現任何已確認的通道，歷史學者將其視為傳說而非史實——但它依然是宿霧最受歡迎的「如果當初」之一。',
+              '其他常被轉述的說法——確切的施工隊伍、埋藏的寶藏、靈異目擊——也屬於同一範疇。本指南只採用可查證的內容：聚落紀錄、堡壘實體構造，以及上述殖民、戰時與市民使用的可考沿革。'
+            ]
+          },
+          {
+            heading: '本頁歷史的出處',
+            items: [
+              { name: '菲律賓觀光部', text: 'beta.tourism.gov.ph — 官方觀光入口，提供宿霧西班牙時期史跡背景。' },
+              { name: '宿霧市政府', text: 'cebucity.gov.ph — 市府資訊，涵蓋市中心古蹟建築。' },
+              { name: '菲律賓國家博物館', text: 'nationalmuseum.gov.ph — 西班牙殖民時期建築與文物的國家級脈絡。' },
+              { name: 'Google 地圖上的聖佩德羅堡', text: 'maps.app.goo.gl/6fjF8nk4AbeGTdsB6 — 最新參觀資訊、照片與評論。' }
+            ]
+          }
+        ],
+        faq: [
+          { q: '聖佩德羅堡是什麼時候建的？', a: '最早的木造堡壘可追溯到 1565 年，即菲律賓第一個永久西班牙聚落於宿霧建立的年份；現存石堡一般推定建於 1738 年。' },
+          { q: '聖佩德羅堡為什麼是三角形？', a: '三角平面搭配三座稜堡是防禦設計：防守方可以火力覆蓋每一面牆，消除死角。三座稜堡名為 La Concepción、Ignacio de Loyola 與 San Miguel。' },
+          { q: '堡壘是用什麼材料蓋的？', a: '以就近海域開採的珊瑚石拌石灰砂漿砌成。今日淡色帶紋理的牆面仍可見這些材料。' },
+          { q: '第二次世界大戰期間聖佩德羅堡有被使用嗎？', a: '有。戰時再度作為駐軍使用，戰火損傷使建築失修。戰後中庭一度作為宿霧市小型動物園，之後才修復為花園與博物館。' },
+          { q: '聖佩德羅堡地下真的有秘密隧道嗎？', a: '至今未曾發現已確認的隧道。這個故事屬於在地傳說而非史料，儘管它仍是宿霧最受歡迎的鄉野傳說之一。' },
+          { q: '聖佩德羅堡是世界遺產嗎？', a: '不是。堡壘依菲律賓文化遺產法作為國家與地方重要建築受到保護，但沒有聯合國教科文組織世界遺產登錄。' }
         ],
         relatedLabel: '更多指南',
         updatedLabel: '更新日期',
