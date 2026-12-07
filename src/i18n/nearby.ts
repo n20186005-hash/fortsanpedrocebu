@@ -16,6 +16,8 @@ const snapshot = (score: number, count: number, listing: string) => ({
 });
 
 const datedRatings: Record<string, NearbyPlace['rating']> = {
+  crocolandia: snapshot(4.3, 490, '214216/crocolandia'),
+  'anjo-world': snapshot(4.4, 1955, '1695450/anjo-world-theme-park'),
   'plaza-independencia': snapshot(4.5, 1703, '2368090'),
   'national-museum-cebu': snapshot(4.7, 763, '1789132'),
   'cebu-metropolitan-cathedral': snapshot(4.7, 2256, '118061'),

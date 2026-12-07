@@ -593,5 +593,145 @@ export const south: NearbyPlace[] = [
         ]
       )
     }
+  },
+  {
+    slug: 'naga-cebu-boardwalk',
+    mapQuery: 'Naga City Boardwalk East Poblacion City of Naga Cebu',
+    source:
+      'https://cityofnagacebu.gov.ph/city-of-naga-baywalk-and-boardwalk-complex/',
+    image: {
+      src: '/images/nearby/naga-cebu-boardwalk.jpg',
+      credit: 'Patrickroque01 · Wikimedia Commons · 2024',
+      url: 'https://commons.wikimedia.org/wiki/File:Naga_Cebu_Boardwalk_%28East_Poblacion%2C_Naga%2C_Cebu%3B_01-18-2024%29.jpg'
+    },
+    translations: {
+      en: withQuestions(
+        {
+          name: 'Naga Boardwalk, Cebu',
+          intro:
+            'Finish the south-coast trip in East Poblacion, where Naga’s boardwalk reaches out over the water and gives you a place to pause after the drive from Minglanilla.',
+          highlights:
+            'Notice how the view changes between the land-side promenade and the outer walkway. The breakwater and offshore vessels give the open water a recognizable scale.',
+          address: 'East Poblacion, City of Naga, Cebu',
+          manager: 'City Government of Naga, Cebu',
+          transport:
+            'Take a southbound bus or jeepney from Minglanilla to Naga town proper, then walk or take a local ride to the East Poblacion waterfront. Set the drop-off to Naga Boardwalk, Cebu.',
+          route: [
+            'Enter from the waterfront promenade in East Poblacion.',
+            'Follow the marked public walkway toward the outer railings.',
+            'Turn back along the shore and leave by the land-side entrance.'
+          ],
+          photoTip:
+            'At dusk, use the railing as a leading line and leave room in the frame for the shoreline.',
+          advice:
+            'Plan the walk for late afternoon. Keep to the open public walkway and check the city’s announcements for special event access.'
+        },
+        [
+          [
+            'Which Naga should I select on the map?',
+            'Choose the City of Naga in Cebu province and verify that the pin is in East Poblacion.'
+          ],
+          [
+            'Can I combine it with Minglanilla?',
+            'Yes. Treat the towns as separate stops and take a southbound ride between them.'
+          ]
+        ]
+      ),
+      fil: withQuestions(
+        {
+          name: 'Pasyalang Baybayin ng Naga, Cebu',
+          intro:
+            'Sa East Poblacion, umaabot sa ibabaw ng tubig ang daanan ng Naga. Magandang pagtapusan ito ng biyahe sa timog na baybayin pagkatapos manggaling sa Minglanilla.',
+          highlights:
+            'Pagmasdan ang pagbabago ng tanawin mula sa daanan sa lupa hanggang sa bahaging nakausli sa tubig. Ang harang sa alon at mga sasakyang pandagat ay nagbibigay ng sukatan sa lawak ng dagat.',
+          address: 'East Poblacion, Lungsod ng Naga, Cebu',
+          manager: 'Pamahalaang Lungsod ng Naga, Cebu',
+          transport:
+            'Mula sa Minglanilla, sumakay ng bus o dyip patimog hanggang sentro ng Naga. Maglakad o sumakay ng lokal na sasakyan patungo sa baybayin ng East Poblacion. Itakda ang babaan sa Naga Boardwalk, Cebu.',
+          route: [
+            'Pumasok mula sa daanan sa baybayin ng East Poblacion.',
+            'Sundan ang bukas na daanan patungo sa panlabas na rehas.',
+            'Bumalik sa tabi ng baybayin at lumabas sa pasukang nasa lupa.'
+          ],
+          photoTip:
+            'Sa dapithapon, gamitin ang rehas upang igiya ang tingin sa larawan at isama ang baybayin sa likuran.',
+          advice:
+            'Maglakad sa huling bahagi ng hapon. Gamitin ang bukas na daanan at tingnan ang abiso ng lungsod kapag may pagdiriwang.'
+        },
+        [
+          [
+            'Aling Naga ang pipiliin sa mapa?',
+            'Piliin ang Lungsod ng Naga sa lalawigan ng Cebu at tiyaking nasa East Poblacion ang marka.'
+          ],
+          [
+            'Puwede bang isabay sa Minglanilla?',
+            'Oo. Gawing magkahiwalay na hintuan ang dalawang bayan at sumakay patimog sa pagitan ng mga ito.'
+          ]
+        ]
+      ),
+      ja: withQuestions(
+        {
+          name: 'セブ州ナガの海辺の遊歩道',
+          intro:
+            'イースト・ポブラシオンの海辺から沖へ延びる遊歩道です。ミングラニラから南へ向かったあと、海を眺めて休憩できます。',
+          highlights:
+            '陸側の散策路から沖へ進むにつれ、見える海岸線が変わります。防波堤や沖の船を目印に、水辺の広がりを眺めましょう。',
+          address: 'セブ州ナガ市イースト・ポブラシオン',
+          manager: 'セブ州ナガ市政府',
+          transport:
+            'ミングラニラから南行きのバスやジプニーでナガ中心部へ。徒歩か地元の車両でイースト・ポブラシオンの海辺に向かいます。降車地にはセブ州のナガ・ボードウォークを指定します。',
+          route: [
+            'イースト・ポブラシオンの海岸側から入る。',
+            '通行可能な遊歩道を沖側の手すりまで歩く。',
+            '岸沿いに戻り、陸側の入口から出る。'
+          ],
+          photoTip:
+            '夕暮れは手すりを画面の奥へ続く線として使い、海岸線も構図に入れます。',
+          advice:
+            '夕方の散策がおすすめです。開放されている歩道を通り、行事がある日は市の案内をご覧ください。'
+        },
+        [
+          [
+            '地図ではどのナガを選びますか？',
+            'セブ州ナガ市のイースト・ポブラシオンにある遊歩道です。'
+          ],
+          [
+            'ミングラニラと一緒に回れますか？',
+            'はい。二つの町は別の立ち寄り先として扱い、南行きの交通機関で移動します。'
+          ]
+        ]
+      ),
+      zh: withQuestions(
+        {
+          name: '宿霧納加海濱步道',
+          intro:
+            '從明蘭尼拉繼續南下，在納加市東波夫拉西翁走上伸向海面的步道。這裡適合留作海岸行程的最後一站。',
+          highlights:
+            '由陸側步道走向外側欄杆，回望海岸線的角度會跟著改變。遠處的船和近處的防波堤，讓海面的遠近更容易辨認。',
+          address: '宿霧省納加市 East Poblacion',
+          manager: '宿霧省納加市政府',
+          transport:
+            '從明蘭尼拉搭南行巴士或吉普尼到納加市中心，再步行或轉搭當地車輛前往東波夫拉西翁海邊。下車點指定宿霧的 Naga Boardwalk。',
+          route: [
+            '從東波夫拉西翁的海岸步道入口進入。',
+            '沿開放的人行道走到外側欄杆。',
+            '循岸邊步道折返，從陸側入口離開。'
+          ],
+          photoTip: '傍晚可用欄杆把視線帶向遠方，構圖時也留一些空間給海岸線。',
+          advice:
+            '把散步排在傍晚，走開放的人行路段。遇活動日，可先看市政府公告的通行安排。'
+        },
+        [
+          [
+            '地圖上要選哪一個納加？',
+            '選宿霧省納加市，確認圖釘落在 East Poblacion 的海邊。'
+          ],
+          [
+            '可以和明蘭尼拉排在同一天嗎？',
+            '可以。兩處分開停留，中間搭南行車輛銜接。'
+          ]
+        ]
+      )
+    }
   }
 ];

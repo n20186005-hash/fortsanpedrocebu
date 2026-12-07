@@ -31,7 +31,7 @@ export const nearbyLabels = {
       'Old Cebu and the waterfront',
       'Cebu City and the uplands',
       'Mactan and Metro Cebu',
-      'Talisay to Minglanilla Coast'
+      'Talisay, Minglanilla and Naga Coast'
     ]
   },
   fil: {
@@ -66,7 +66,7 @@ export const nearbyLabels = {
       'Lumang Cebu at daungan',
       'Lungsod ng Cebu at kabundukan',
       'Mactan at Metro Cebu',
-      'Baybayin mula Talisay hanggang Minglanilla'
+      'Baybayin ng Talisay, Minglanilla at Naga'
     ]
   },
   ja: {
@@ -100,7 +100,7 @@ export const nearbyLabels = {
       'セブ旧市街と港',
       'セブ市街と山手',
       'マクタン島とメトロセブ',
-      'タリサイからミングラニラの海岸線'
+      'タリサイ、ミングラニラ、ナガの海岸線'
     ]
   },
   zh: {
@@ -134,7 +134,7 @@ export const nearbyLabels = {
       '宿霧舊城與港區',
       '宿霧市區與山區',
       '麥克坦島與大宿霧',
-      '塔利賽至明蘭尼拉海岸線'
+      '塔利賽、明蘭尼拉與納加海岸線'
     ]
   }
 };
