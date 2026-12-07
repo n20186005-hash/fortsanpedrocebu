@@ -111,6 +111,13 @@ const faqJsonLd = {
 };
 
 const nearby = t.nearby.places;
+const coastalPicks = nearbyPlaces.filter((place) =>
+  ['talisay-landing', 'tulay-fish-port', 'naga-cebu-boardwalk'].includes(place.slug)
+);
+const coastHeading = {
+  en: 'Explore the southern coast', fil: 'Tuklasin ang timog na baybayin',
+  ja: '南の海岸線を巡る', zh: '探索宿霧南部海岸'
+};
 const nearbySlugs: Record<string, string> = {
   plaza: 'plaza-independencia',
   'magellans-cross': 'magellans-cross',
@@ -462,6 +469,14 @@ const itineraryLabels = JSON.stringify({
                 </article>
               );
             })}
+          </div>
+          <div class="fort-card mt-8 p-6 md:p-7">
+            <h3 class="text-xl font-bold text-[var(--moss-deep)]">{coastHeading[locale]}</h3>
+            <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-[var(--moss)]">
+              {coastalPicks.map((place) => (
+                <li><a class="underline" href={nearbyPath(locale, place)}>{place.translations[locale].name}</a></li>
+              ))}
+            </ul>
           </div>
           <a class="mt-8 inline-flex items-center rounded-full border border-[var(--moss)] px-5 py-2.5 text-sm font-extrabold text-[var(--moss)] transition hover:bg-[var(--moss)] hover:text-white" href={nearbyPath(locale)}>{nearbyLabels[locale].more} →</a>
         </div>

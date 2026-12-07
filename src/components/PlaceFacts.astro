@@ -4,7 +4,7 @@ import { mapPath } from '../i18n/nearby';
 import { translations, type Locale } from '../i18n/translations';
 import type { NearbyPlace } from '../i18n/nearby-types';
 
-const { locale, place } = Astro.props as { locale: Locale; place?: NearbyPlace };
+const { locale, place, manager } = Astro.props as { locale: Locale; place?: NearbyPlace; manager?: string };
 const labels = nearbyLabels[locale];
 const t = translations[locale];
 const p = place?.translations[locale];
@@ -15,7 +15,7 @@ const forts = {
   zh: '宿霧市政府・聖佩德羅堡辦公室'
 };
 const rows = [
-  [labels.manager, p ? p.manager : forts[locale]],
+  [labels.manager, p ? manager : forts[locale]],
   [labels.address, p ? p.address : t.overview.addressValue],
   [labels.hours, p ? p.hours : t.overview.hoursValue],
   [labels.admission, p ? p.admission : t.visit.ticketRegularNote]

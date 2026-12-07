@@ -1,6 +1,8 @@
 import type { Article, ArticleSection } from './articles';
 import type { Locale } from './translations';
 import type { NearbyPlace } from './nearby-types';
+import { observation } from './nearby-observations';
+import { aboutCopy } from './nearby-about';
 import { nearbyLabels } from './nearby-labels';
 import { core } from './nearby-core';
 import { city } from './nearby-city';
@@ -66,18 +68,24 @@ function describe(intro: string) {
 function translate(place: NearbyPlace, locale: Locale) {
   const p = place.translations[locale];
   const l = nearbyLabels[locale];
+  const copy = aboutCopy[locale];
+  const note = observation(place.slug, locale);
   const sections: ArticleSection[] = [
-    { heading: l.highlights, paragraphs: [p.highlights] },
+    { heading: copy.visit, paragraphs: [p.advice] },
+    ...(note ? [{ heading: l.highlights, paragraphs: [note] }] : []),
     { heading: l.transport, paragraphs: [p.transport] },
     { heading: l.route, steps: p.route },
-    { heading: l.advice, paragraphs: [p.advice] },
     { heading: l.photos, paragraphs: [p.photoTip] }
   ];
   const faq = [...p.faq];
   const practicalFaq = [
     { q: l.finish, a: p.route.join(' → ') },
-    { q: l.camera, a: p.photoTip },
-    { q: l.plan, a: p.advice }
+    { q: copy.dropoff, a: `${p.name} · ${p.address}` },
+    p.hours
+      ? { q: copy.hoursQuestion, a: p.hours }
+      : p.admission
+        ? { q: copy.admissionQuestion, a: p.admission }
+        : { q: copy.source, a: copy.sourceAnswer }
   ];
   faq.push(...practicalFaq.slice(0, Math.max(0, 5 - faq.length)));
   return {
