@@ -3,11 +3,16 @@ import '../styles/global.css';
 import { translations, type Locale } from '../i18n/translations';
 import { articles, articlePath } from '../i18n/articles';
 
-const { locale } = Astro.props as { locale: Locale };
+import { nearbyGroups, nearbyPath, nearbyArticle } from '../i18n/nearby';
+import { nearbyLabels } from '../i18n/nearby-labels';
+
+const { locale, nearby = false } = Astro.props as { locale: Locale; nearby?: boolean };
+const labels = nearbyLabels[locale];
 const t = translations[locale];
 
 const site = Astro.site;
-const path = locale === 'en' ? '/guides/' : `/${locale}/guides/`;
+const indexPath = (code: Locale) => nearby ? nearbyPath(code) : (code === 'en' ? '/guides/' : `/${code}/guides/`);
+const path = indexPath(locale);
 const canonical = site ? new URL(path, site).href : path;
 const abs = (value: string) => (site ? new URL(value, site).href : value);
 const homePath = t.alternates[locale];
@@ -15,23 +20,33 @@ const homePath = t.alternates[locale];
 const locales: Locale[] = ['en', 'fil', 'ja', 'zh'];
 const hreflangTags: Record<Locale, string> = { en: 'en', fil: 'fil', ja: 'ja', zh: 'zh-Hant' };
 const localeFlags: Record<Locale, string> = { en: '🇬🇧', fil: '🇵🇭', ja: '🇯🇵', zh: '🇹🇼' };
-const guidesPath = (code: Locale) => (code === 'en' ? '/guides/' : `/${code}/guides/`);
+const title = nearby ? labels.title : t.guides.title;
+const lede = nearby ? labels.subtitle : t.guides.lede;
+const groups = nearby ? nearbyGroups.map((group, index) => ({
+  heading: labels.groups[index],
+  entries: group.map((place) => ({
+    path: nearbyPath(locale, place), item: nearbyArticle(place).translations[locale]
+  }))
+})) : [{
+  heading: '',
+  entries: articles.map((article) => ({ path: articlePath(locale, article), item: article.translations[locale] }))
+}];
 
 const collectionJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   '@id': `${canonical}#collection`,
   url: canonical,
-  name: t.guides.title,
+  name: title,
   inLanguage: t.meta.htmlLang,
   isPartOf: { '@type': 'WebSite', '@id': site ? new URL('/#website', site).href : '#website' },
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: articles.map((article, index) => ({
+    itemListElement: groups.flatMap((group) => group.entries).map((entry, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: abs(articlePath(locale, article)),
-      name: article.translations[locale].title
+      url: abs(entry.path),
+      name: entry.item.title
     }))
   }
 };
@@ -41,17 +56,17 @@ const collectionJsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.guides.title}</title>
-    <meta name="description" content={t.guides.lede} />
+    <title>{title}</title>
+    <meta name="description" content={lede} />
     <meta name="theme-color" content="#193325" />
     <link rel="canonical" href={canonical} />
     {locales.map((code) => (
-      <link rel="alternate" hreflang={hreflangTags[code]} href={abs(guidesPath(code))} />
+      <link rel="alternate" hreflang={hreflangTags[code]} href={abs(indexPath(code))} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={abs('/guides/')} />
+    <link rel="alternate" hreflang="x-default" href={abs(indexPath('en'))} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={t.guides.title} />
-    <meta property="og:description" content={t.guides.lede} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={lede} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={t.meta.ogLocale} />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -88,7 +103,7 @@ const collectionJsonLd = {
               </summary>
               <div class="absolute right-0 z-40 mt-2 w-44 overflow-hidden rounded-xl border border-white/25 bg-[#10251c]/95 py-1 backdrop-blur">
                 {locales.map((code) => (
-                  <a href={guidesPath(code)} class={`block px-5 py-2.5 text-sm font-semibold transition hover:bg-white/10 ${code === locale ? 'bg-white/10 text-[#e6c989]' : ''}`}>{localeFlags[code]} {t.languageSwitcher[code]}</a>
+                  <a href={indexPath(code)} class={`block px-5 py-2.5 text-sm font-semibold transition hover:bg-white/10 ${code === locale ? 'bg-white/10 text-[#e6c989]' : ''}`}>{localeFlags[code]} {t.languageSwitcher[code]}</a>
                 ))}
               </div>
             </details>
@@ -99,19 +114,25 @@ const collectionJsonLd = {
 
     <main id="main" class="section-shell py-14 md:py-20">
       <p class="eyebrow">{t.guides.eyebrow}</p>
-      <h1 class="section-title mt-4">{t.guides.title}</h1>
-      <p class="lede mt-6 max-w-3xl">{t.guides.lede}</p>
-      <ul class="mt-12 grid gap-5 md:grid-cols-2">
-        {articles.map((article) => (
-          <li>
-            <a class="group flex h-full flex-col fort-card p-7 transition hover:bg-white" href={articlePath(locale, article)}>
-              <strong class="text-xl font-extrabold leading-7 text-[var(--moss-deep)] group-hover:text-[var(--rust)]">{article.translations[locale].title}</strong>
-              <span class="mt-3 text-sm leading-6 text-[#5f665d]">{article.translations[locale].description}</span>
-              <span class="mt-5 text-sm font-extrabold text-[var(--moss)]">{t.guides.readGuide} →</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <h1 class="section-title mt-4">{title}</h1>
+      <p class="lede mt-6 max-w-3xl">{lede}</p>
+      {groups.map(({ heading, entries }) => (
+        <div class="mt-12">
+          {heading && <h2 class="text-2xl text-[var(--moss-deep)]">{heading}</h2>}
+          <ul class:list={['grid gap-5 md:grid-cols-2', heading && 'mt-5']}>
+            {entries.map(({ path, item }) => (
+              <li>
+                <a class="group flex h-full flex-col fort-card p-7 transition hover:bg-white" href={path}>
+                  <strong class="text-xl font-extrabold leading-7 text-[var(--moss-deep)] group-hover:text-[var(--rust)]">{item.title}</strong>
+                  <span class="mt-3 text-sm leading-6 text-[#5f665d]">{item.description}</span>
+                  <span class="mt-5 text-sm font-extrabold text-[var(--moss)]">{t.guides.readGuide} →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {!nearby && <a class="mt-8 inline-block font-bold text-[var(--moss)] underline" href={nearbyPath(locale)}>{labels.more} →</a>}
     </main>
 
     <footer class="bg-[#14251c] text-white">

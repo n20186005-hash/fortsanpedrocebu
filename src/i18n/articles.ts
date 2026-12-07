@@ -4,6 +4,7 @@ export interface ArticleSection {
   heading: string;
   paragraphs?: string[];
   items?: { name: string; text: string }[];
+  steps?: readonly string[];
 }
 
 export interface ArticleTranslation {
@@ -26,7 +27,7 @@ export interface Article {
   id: string;
   image: string;
   /** Key into `translations[locale].images` so the alt text is localized. */
-  imageAltKey: 'courtyardAlt' | 'entranceAlt';
+  imageAltKey: 'courtyardAlt' | 'entranceAlt' | 'cannonAlt';
   datePublished: string;
   dateModified: string;
   translations: Record<Locale, ArticleTranslation>;

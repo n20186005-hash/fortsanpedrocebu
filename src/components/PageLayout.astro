@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { translations, type Locale } from '../i18n/translations';
 import { articles, articlePath } from '../i18n/articles';
+import { nearbyPath, nearbyPlaces } from '../i18n/nearby';
+import { nearbyLabels } from '../i18n/nearby-labels';
 
 const { locale } = Astro.props as { locale: Locale };
 const t = translations[locale];
@@ -109,6 +111,15 @@ const faqJsonLd = {
 };
 
 const nearby = t.nearby.places;
+const nearbySlugs: Record<string, string> = {
+  plaza: 'plaza-independencia',
+  'magellans-cross': 'magellans-cross',
+  basilica: 'basilica-del-santo-nino',
+  'museum-cebu': 'national-museum-cebu',
+  cathedral: 'cebu-metropolitan-cathedral',
+  'casa-gorordo': 'casa-gorordo-museum'
+};
+const featuredNearby = new Map(nearbyPlaces.map((place) => [place.slug, place]));
 const history = t.history.timeline;
 const stories = t.stories.items;
 const facilities = t.facilities.items;
@@ -438,15 +449,21 @@ const itineraryLabels = JSON.stringify({
             <p class="lede">{t.nearby.lede}</p>
           </div>
           <div class="mt-12 grid gap-px overflow-hidden border border-[#d5c7ad] bg-[#d5c7ad] sm:grid-cols-2 lg:grid-cols-3">
-            {nearby.map((place, index) => (
-              <article class="bg-[#faf6ed] p-7 transition hover:bg-white">
-                <div class="flex items-start justify-between gap-4"><span class="text-[10px] font-black uppercase tracking-[.18em] text-[var(--rust)]">{place.type}</span><span class="heritage-serif text-3xl text-[#c6b28e]">0{index + 1}</span></div>
-                <h3 class="mt-10 text-2xl font-bold text-[var(--moss-deep)]">{place.name}</h3>
-                <p class="mt-3 text-sm leading-6 text-[#656961]">{place.text}</p>
-                <button type="button" class="save-place mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[var(--moss)]" data-save-id={place.id} data-save-name={place.name} aria-pressed="false"><span class="save-icon inline-grid h-6 w-6 place-items-center rounded-full border border-current transition">+</span><span class="save-label">{place.saveButton}</span></button>
-              </article>
-            ))}
+            {nearby.map((place, index) => {
+              const details = featuredNearby.get(nearbySlugs[place.id] ?? place.id);
+              return (
+                <article class="bg-[#faf6ed] p-7 transition hover:bg-white">
+                  <div class="flex items-start justify-between gap-4"><span class="text-[10px] font-black uppercase tracking-[.18em] text-[var(--rust)]">{place.type}</span><span class="heritage-serif text-3xl text-[#c6b28e]">0{index + 1}</span></div>
+                  <h3 class="mt-10 text-2xl font-bold text-[var(--moss-deep)]">
+                    {details ? <a class="hover:underline" href={nearbyPath(locale, details)}>{place.name}</a> : place.name}
+                  </h3>
+                  <p class="mt-3 text-sm leading-6 text-[#656961]">{place.text}</p>
+                  <button type="button" class="save-place mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-[var(--moss)]" data-save-id={place.id} data-save-name={place.name} aria-pressed="false"><span class="save-icon inline-grid h-6 w-6 place-items-center rounded-full border border-current transition">+</span><span class="save-label">{place.saveButton}</span></button>
+                </article>
+              );
+            })}
           </div>
+          <a class="mt-8 inline-flex items-center rounded-full border border-[var(--moss)] px-5 py-2.5 text-sm font-extrabold text-[var(--moss)] transition hover:bg-[var(--moss)] hover:text-white" href={nearbyPath(locale)}>{nearbyLabels[locale].more} →</a>
         </div>
       </section>
 
