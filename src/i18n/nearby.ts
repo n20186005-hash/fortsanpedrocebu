@@ -1,8 +1,8 @@
 import type { Article, ArticleSection } from './articles';
 import type { Locale } from './translations';
 import type { NearbyPlace } from './nearby-types';
-import { observation } from './nearby-observations';
 import { aboutCopy } from './nearby-about';
+import { visitDetails, visitLabels } from './nearby-visit';
 import { nearbyLabels } from './nearby-labels';
 import { core } from './nearby-core';
 import { city } from './nearby-city';
@@ -69,25 +69,28 @@ function translate(place: NearbyPlace, locale: Locale) {
   const p = place.translations[locale];
   const l = nearbyLabels[locale];
   const copy = aboutCopy[locale];
-  const note = observation(place.slug, locale);
+  const details = visitDetails(
+    place,
+    locale,
+    nearbyGroups.findIndex((group) => group.includes(place))
+  );
+  const guide = visitLabels[locale];
   const sections: ArticleSection[] = [
-    { heading: copy.visit, paragraphs: [p.advice] },
-    ...(note ? [{ heading: l.highlights, paragraphs: [note] }] : []),
     { heading: l.transport, paragraphs: [p.transport] },
+    { heading: guide.discover, paragraphs: [p.highlights] },
     { heading: l.route, steps: p.route },
-    { heading: l.photos, paragraphs: [p.photoTip] }
+    { heading: guide.notes, paragraphs: [details.notes] },
+    { heading: l.photos, paragraphs: [p.photoTip] },
+    { heading: guide.stay, paragraphs: [details.stay] }
   ];
-  const faq = [...p.faq];
-  const practicalFaq = [
+  const faq = [
+    ...p.faq,
     { q: l.finish, a: p.route.join(' → ') },
     { q: copy.dropoff, a: `${p.name} · ${p.address}` },
-    p.hours
-      ? { q: copy.hoursQuestion, a: p.hours }
-      : p.admission
-        ? { q: copy.admissionQuestion, a: p.admission }
-        : { q: copy.source, a: copy.sourceAnswer }
+    { q: guide.timingQ, a: details.hours ?? details.hoursAdvice },
+    { q: guide.feeQ, a: details.admission ?? details.admissionAdvice },
+    { q: guide.stayQ, a: details.stay }
   ];
-  faq.push(...practicalFaq.slice(0, Math.max(0, 5 - faq.length)));
   return {
     slug: place.slug,
     title: p.name,

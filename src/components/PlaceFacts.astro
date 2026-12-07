@@ -1,10 +1,13 @@
 ---
+import { visitDetails, visitLabels } from '../i18n/nearby-visit';
 import { nearbyLabels } from '../i18n/nearby-labels';
 import { mapPath } from '../i18n/nearby';
 import { translations, type Locale } from '../i18n/translations';
 import type { NearbyPlace } from '../i18n/nearby-types';
 
-const { locale, place, manager } = Astro.props as { locale: Locale; place?: NearbyPlace; manager?: string };
+const { locale, place, manager, details, reviewsOnly } = Astro.props as {
+  locale: Locale; place?: NearbyPlace; manager?: string; details?: ReturnType<typeof visitDetails>; reviewsOnly?: boolean
+};
 const labels = nearbyLabels[locale];
 const t = translations[locale];
 const p = place?.translations[locale];
@@ -14,12 +17,14 @@ const forts = {
   ja: 'セブ市政府・サンペドロ要塞事務所',
   zh: '宿霧市政府・聖佩德羅堡辦公室'
 };
-const rows = [
+const facts = [
   [labels.manager, p ? manager : forts[locale]],
+  [visitLabels[locale].type, details?.type],
   [labels.address, p ? p.address : t.overview.addressValue],
-  [labels.hours, p ? p.hours : t.overview.hoursValue],
-  [labels.admission, p ? p.admission : t.visit.ticketRegularNote]
-].filter(([, value]) => value);
+  [labels.hours, p ? details?.hours : t.overview.hoursValue, p && '#opening-hours'],
+  [labels.admission, p ? details?.admission : t.visit.ticketRegularNote, p && '#admission']
+] as const;
+const rows = facts.filter(([, value, href]) => value || href);
 const map = place ? mapPath(place) : 'https://maps.app.goo.gl/6fjF8nk4AbeGTdsB6';
 const source = place?.source ?? 'https://www.cebucity.gov.ph/cebu-city-directory-other-remote-offices/';
 const rating = place?.rating;
@@ -27,13 +32,16 @@ const date = rating && new Intl.DateTimeFormat(t.meta.htmlLang, {
   dateStyle: 'medium', timeZone: 'UTC'
 }).format(new Date(rating.date));
 ---
-<section class="fort-card mb-12 p-7 md:p-9">
+<section id={reviewsOnly ? 'visitor-reviews' : 'visitor-facts'} class="fort-card mb-12 p-7 md:p-9">
+  {!reviewsOnly && <>
   <h2 class="mt-0 text-2xl text-[var(--moss-deep)]">{labels.facts}</h2>
   <dl class="mt-4 divide-y divide-[#d8cab0]">
-    {rows.map(([label, value]) => (
+    {rows.map(([label, value, href]) => (
       <div class="grid gap-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
         <dt class="font-bold text-[var(--moss-deep)]">{label}</dt>
-        <dd class="leading-7 text-[#4d534a]">{value}</dd>
+        <dd class="leading-7 text-[#4d534a]">
+          {value ?? (href && <a class="underline" href={href}>{label} →</a>)}
+        </dd>
       </div>
     ))}
   </dl>
@@ -43,11 +51,15 @@ const date = rating && new Intl.DateTimeFormat(t.meta.htmlLang, {
       <p class="mt-2 leading-7 text-[#4d534a]" set:html={t.transport.routes[0]?.text}></p>
     </>
   )}
-  <h3 class="mt-5 text-lg font-bold text-[var(--moss-deep)]">{labels.reviews}</h3>
+  <a class="mt-4 inline-block font-bold text-[var(--moss)] underline" href={source}>{labels.source} ↗</a>
+  </>}
+  {(!place || reviewsOnly) && <>
+  <h2 class="mt-0 text-2xl text-[var(--moss-deep)]">{labels.reviews}</h2>
   {rating && <p class="mt-2 text-sm">★ {rating.score.toFixed(1)} ({rating.count.toLocaleString(t.meta.htmlLang)}) · <a class="underline" href={rating.source}>{labels.ratingSource} / Wanderlog</a> · <time datetime={rating.date}>{date}</time></p>}
   {!place && <p class="mt-2 text-sm">★ {t.overview.ratingValue} · {labels.ratingSource} · <time datetime="2026-10">{labels.ratingDate}</time></p>}
   <div class="mt-4 flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-[var(--moss)]">
     <a class="underline" href={map}>{labels.viewReviews} ↗</a>
-    <a class="underline" href={source}>{labels.source} ↗</a>
+
   </div>
+  </>}
 </section>

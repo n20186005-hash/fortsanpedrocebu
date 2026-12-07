@@ -4,6 +4,8 @@ import { translations, type Locale } from '../i18n/translations';
 import { articles, articlePath, type Article } from '../i18n/articles';
 
 import PlaceFacts from './PlaceFacts.astro';
+import { observation } from '../i18n/nearby-observations';
+import { visitDetails, visitLabels } from '../i18n/nearby-visit';
 import { nearbyGroups, nearbyPath, nearbyArticle, mapPath } from '../i18n/nearby';
 import { aboutCopy, background, management } from '../i18n/nearby-about';
 import { nearbyLabels } from '../i18n/nearby-labels';
@@ -16,6 +18,9 @@ const localPlace = place?.translations[locale];
 const managementReference = place && management[place.slug];
 const manager = localPlace?.manager ?? managementReference?.names[locale];
 const history = place && background[place.slug];
+const details = place && visitDetails(place, locale, nearbyGroups.findIndex((group) => group.includes(place)));
+const fieldNote = place && observation(place.slug, locale);
+const guide = visitLabels[locale];
 const t = translations[locale];
 const a = article.translations[locale];
 
@@ -188,11 +193,16 @@ const related = place ? siblings.map((entry) => ({
           </nav>
           <h1 class="max-w-4xl text-[clamp(2rem,5.4vw,4.2rem)] leading-[1.02] text-[var(--moss-deep)]">{a.h1}</h1>
           <p class="mt-4 text-xs font-bold uppercase tracking-[.18em] text-[#7c6d57]">{a.updatedLabel}: <time datetime={article.dateModified}>{article.dateModified}</time></p>
-          <p class="lede mt-6 max-w-3xl">{a.intro}</p>
+          <p class="lede mt-6 max-w-3xl">{details?.type ?? a.intro}</p>
           {place && (
             <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a class="rounded-full border border-[var(--moss)] px-5 py-2.5 text-sm font-bold text-[var(--moss)] hover:bg-[var(--moss)] hover:text-white" href={mapPath(place)} aria-label={`${labels.map} · ${a.h1}`}>{labels.map} ↗</a>
-              {place.translations[locale].hours && <span class="text-sm text-[#4d534a]">{labels.hours} · {place.translations[locale].hours}</span>}
+              {place.rating
+                ? <a href="#visitor-reviews" class="text-sm font-bold text-[var(--moss)]">★ {place.rating.score.toFixed(1)} ({place.rating.count.toLocaleString(t.meta.htmlLang)})</a>
+                : <a href="#visitor-reviews" class="text-sm font-bold text-[var(--moss)]">{guide.ratingCta}</a>}
+              {details?.hours
+                ? <span class="text-sm text-[#4d534a]">{labels.hours} · {details.hours}</span>
+                : <a href="#opening-hours" class="text-sm font-bold text-[var(--moss)]">{labels.hours}</a>}
             </div>
           )}
         </section>
@@ -209,6 +219,24 @@ const related = place ? siblings.map((entry) => ({
         <div class="section-shell grid gap-12 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
           <div class="max-w-3xl">
             {place && localPlace && (
+              <>
+                <section id="explore" class="mb-9">
+                  <h2 class="text-2xl text-[var(--moss-deep)]">{guide.explore}</h2>
+                  <p class="mt-4 leading-8 text-[#4d534a]">{a.intro}</p>
+                </section>
+                <section id="visit-tips" class="mb-9">
+                  <h2 class="text-2xl text-[var(--moss-deep)]">{copy.visit}</h2>
+                  <p class="mt-4 leading-8 text-[#4d534a]">{localPlace.advice}</p>
+                </section>
+                {fieldNote && (
+                  <section id="highlights" class="mb-9">
+                    <h2 class="text-2xl text-[var(--moss-deep)]">{labels.highlights}</h2>
+                    <p class="mt-4 leading-8 text-[#4d534a]">{fieldNote}</p>
+                  </section>
+                )}
+              </>
+            )}
+            {place && localPlace && (
               <section id="about" class="fort-card mb-10 p-7 md:p-9" aria-labelledby="about-heading">
                 <h2 id="about-heading" class="mt-0 text-2xl text-[var(--moss-deep)]">{copy.heading(localPlace.name)}</h2>
                 {manager && (
@@ -216,13 +244,27 @@ const related = place ? siblings.map((entry) => ({
                     <strong>{labels.manager}</strong> · <a class="underline" href={managementReference?.url ?? place.source}>{manager}</a>
                   </p>
                 )}
+                {!manager && !history && <p class="mt-4 leading-8 text-[#4d534a]">{localPlace.highlights}</p>}
                 {history && (
                   <p class="mt-4 leading-8 text-[#4d534a]">{history.text[locale]} <a class="text-sm underline" href={history.url}>{labels.source} ↗</a></p>
                 )}
-                <p class="mt-4 leading-8 text-[#4d534a]">{localPlace.highlights}</p>
+
               </section>
             )}
-            <PlaceFacts {locale} {place} {manager} />
+            <PlaceFacts {locale} {place} {manager} {details} />
+            {details && (
+              <>
+                <section id="opening-hours" class="mb-9">
+                  <h2 class="text-2xl text-[var(--moss-deep)]">{labels.hours}</h2>
+                  <p class="mt-4 leading-8 text-[#4d534a]">{details.hours ?? details.hoursAdvice}</p>
+                  <a class="font-bold text-[var(--moss)] underline" href={details.source}>{labels.source} ↗</a>
+                </section>
+                <section id="admission" class="mb-9">
+                  <h2 class="text-2xl text-[var(--moss-deep)]">{labels.admission}</h2>
+                  <p class="mt-4 leading-8 text-[#4d534a]">{details.admission ?? details.admissionAdvice}</p>
+                </section>
+              </>
+            )}
             {a.sections.map((section) => (
               <section class="mb-12">
                 <h2 class="mt-0 text-[clamp(1.6rem,3.4vw,2.4rem)] leading-tight text-[var(--moss-deep)]">{section.heading}</h2>
@@ -246,6 +288,8 @@ const related = place ? siblings.map((entry) => ({
                 )}
               </section>
             ))}
+
+            {place && <PlaceFacts {locale} {place} reviewsOnly />}
 
             {place && localPlace && (
               <section id="directions" class="mb-12">
