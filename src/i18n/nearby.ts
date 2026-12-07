@@ -5,6 +5,7 @@ import { nearbyLabels } from './nearby-labels';
 import { core } from './nearby-core';
 import { city } from './nearby-city';
 import { region } from './nearby-region';
+import { south } from './nearby-south';
 
 const captureDate = '2026-12-07';
 const snapshot = (score: number, count: number, listing: string) => ({
@@ -32,7 +33,17 @@ const datedRatings: Record<string, NearbyPlace['rating']> = {
   )
 };
 
-export const nearbyGroups: NearbyPlace[][] = [core, city, region].map((group) =>
+const southernStops = new Set([
+  'santa-teresa-church-talisay',
+  'talisay-landing'
+]);
+
+export const nearbyGroups: NearbyPlace[][] = [
+  core,
+  city,
+  region.filter((place) => !southernStops.has(place.slug)),
+  [...region.filter((place) => southernStops.has(place.slug)), ...south]
+].map((group) =>
   group.map((place) => ({
     ...place,
     rating: place.rating ?? datedRatings[place.slug]

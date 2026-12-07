@@ -30,7 +30,8 @@ export const nearbyLabels = {
     groups: [
       'Old Cebu and the waterfront',
       'Cebu City and the uplands',
-      'Mactan and Metro Cebu'
+      'Mactan and Metro Cebu',
+      'Talisay to Minglanilla Coast'
     ]
   },
   fil: {
@@ -64,7 +65,8 @@ export const nearbyLabels = {
     groups: [
       'Lumang Cebu at daungan',
       'Lungsod ng Cebu at kabundukan',
-      'Mactan at Metro Cebu'
+      'Mactan at Metro Cebu',
+      'Baybayin mula Talisay hanggang Minglanilla'
     ]
   },
   ja: {
@@ -94,7 +96,12 @@ export const nearbyLabels = {
     related: '周辺の観光スポット',
     updated: '更新日',
     home: 'サンペドロ要塞ガイド',
-    groups: ['セブ旧市街と港', 'セブ市街と山手', 'マクタン島とメトロセブ']
+    groups: [
+      'セブ旧市街と港',
+      'セブ市街と山手',
+      'マクタン島とメトロセブ',
+      'タリサイからミングラニラの海岸線'
+    ]
   },
   zh: {
     title: '聖佩德羅堡周邊景點',
@@ -123,6 +130,11 @@ export const nearbyLabels = {
     related: '周邊景點',
     updated: '更新日期',
     home: '聖佩德羅堡指南',
-    groups: ['宿霧舊城與港區', '宿霧市區與山區', '麥克坦島與大宿霧']
+    groups: [
+      '宿霧舊城與港區',
+      '宿霧市區與山區',
+      '麥克坦島與大宿霧',
+      '塔利賽至明蘭尼拉海岸線'
+    ]
   }
 };
