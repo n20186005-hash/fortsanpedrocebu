@@ -1,4 +1,5 @@
 ---
+import AnalyticsPreferences from './AnalyticsPreferences.astro';
 import '../styles/global.css';
 import { translations, type Locale } from '../i18n/translations';
 import { articles, articlePath } from '../i18n/articles';
@@ -73,13 +74,6 @@ const collectionJsonLd = {
     <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(collectionJsonLd)}></script>
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
@@ -139,6 +133,7 @@ const collectionJsonLd = {
       <div class="battlement h-4 bg-transparent opacity-70"></div>
       <div class="section-shell py-10">
         <p class="max-w-2xl text-xs leading-6 text-white/48">{t.footer.disclaimer}</p>
+        <AnalyticsPreferences {locale} />
       </div>
     </footer>
   </body>

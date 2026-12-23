@@ -1,5 +1,5 @@
-/* Fort San Pedro Cebu — service worker v1 */
-const CACHE_NAME = 'fort-san-pedro-cebu-v1';
+/* Retire cached HTML that loaded Google Analytics without consent. */
+const CACHE_NAME = 'fort-san-pedro-cebu-v2';
 const PRECACHE_URLS = [
   '/',
   '/en/',

@@ -1,0 +1,53 @@
+---
+import type { Locale } from '../i18n/translations';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = {
+  en: {
+    heading: 'Analytics preferences',
+    description: 'With your permission, Google Analytics uses cookies to measure visits and how people use this site. You can decline or withdraw permission here at any time.',
+    allow: 'Allow analytics', decline: 'Decline analytics', withdraw: 'Withdraw permission',
+    off: 'Analytics is off.', on: 'Analytics is allowed.',
+    failed: 'Analytics is off on this page. Your choice could not be saved. Check your browser storage.',
+    privacy: 'How Google uses data'
+  },
+  fil: {
+    heading: 'Mga setting ng analytics',
+    description: 'Kapag pinayagan mo, gumagamit ang Google Analytics ng cookies para masukat ang mga pagbisita at paggamit sa site. Maaari kang tumanggi o bawiin ang pahintulot dito anumang oras.',
+    allow: 'Payagan ang analytics', decline: 'Tanggihan ang analytics', withdraw: 'Bawiin ang pahintulot',
+    off: 'Naka-off ang analytics.', on: 'Pinayagan ang analytics.',
+    failed: 'Naka-off ang analytics sa pahinang ito. Hindi na-save ang pinili mo. Suriin ang storage ng browser.',
+    privacy: 'Paano ginagamit ng Google ang data'
+  },
+  ja: {
+    heading: 'アクセス解析の設定',
+    description: '同意した場合、Google Analytics は Cookie を使って訪問数やサイトの利用状況を測定します。同意しないことも、ここでいつでも同意を取り消すこともできます。',
+    allow: 'アクセス解析を許可', decline: 'アクセス解析を拒否', withdraw: '同意を取り消す',
+    off: 'アクセス解析は無効です。', on: 'アクセス解析を許可しました。',
+    failed: 'このページのアクセス解析は無効です。設定を保存できませんでした。ブラウザーの保存領域をご確認ください。',
+    privacy: 'Google によるデータの利用方法'
+  },
+  zh: {
+    heading: '流量分析偏好設定',
+    description: '經你同意後，Google Analytics 會使用 Cookie 衡量造訪及網站使用情形。你可在此拒絕，也可以隨時撤回同意。',
+    allow: '允許流量分析', decline: '拒絕流量分析', withdraw: '撤回同意',
+    off: '流量分析已關閉。', on: '已允許流量分析。',
+    failed: '本頁的流量分析已關閉。無法儲存你的選擇，請檢查瀏覽器儲存設定。',
+    privacy: 'Google 如何使用資料'
+  }
+}[locale];
+---
+
+<section class="mt-5 max-w-2xl text-sm text-white/85" aria-labelledby="analytics-preferences">
+  <h2 id="analytics-preferences" class="text-base font-bold text-white">{copy.heading}</h2>
+  <p class="mt-2 leading-6">{copy.description} <a class="underline" href="https://policies.google.com/technologies/partner-sites">{copy.privacy}</a></p>
+  <div id="analytics-preferences-controls" hidden>
+    <div class="mt-3 flex flex-wrap gap-2">
+      <button type="button" data-analytics-allow class="min-h-11 cursor-pointer rounded-full border border-white/70 px-4 py-2 font-semibold hover:bg-white/10">{copy.allow}</button>
+      <button type="button" data-analytics-deny data-decline={copy.decline} data-withdraw={copy.withdraw} class="min-h-11 cursor-pointer rounded-full border border-white/70 px-4 py-2 font-semibold hover:bg-white/10">{copy.decline}</button>
+    </div>
+    <p class="mt-2 leading-6" role="status" data-analytics-status data-off={copy.off} data-on={copy.on} data-failed={copy.failed}>{copy.off}</p>
+  </div>
+</section>
+
+<script src="../scripts/analytics-preferences.js"></script>

@@ -1,9 +1,11 @@
 ---
+import AnalyticsPreferences from './AnalyticsPreferences.astro';
 import '../styles/global.css';
 import { translations, type Locale } from '../i18n/translations';
 import { articles, articlePath, type Article } from '../i18n/articles';
 
 import PlaceFacts from './PlaceFacts.astro';
+import CebuWalkingTour from './CebuWalkingTour.astro';
 import { observation } from '../i18n/nearby-observations';
 import { visitDetails, visitLabels } from '../i18n/nearby-visit';
 import { nearbyGroups, nearbyPath, nearbyArticle, mapPath } from '../i18n/nearby';
@@ -23,6 +25,7 @@ const fieldNote = place && observation(place.slug, locale);
 const guide = visitLabels[locale];
 const t = translations[locale];
 const a = article.translations[locale];
+const isCebuWalkingGuide = article.id === 'things-to-do-near-fort-san-pedro';
 
 const site = Astro.site;
 const pagePath = (code: Locale) => place ? nearbyPath(code, place) : articlePath(code, article);
@@ -142,13 +145,6 @@ const related = place ? siblings.map((entry) => ({
     <script is:inline type="application/ld+json" set:html={JSON.stringify(articleJsonLd)}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
@@ -194,6 +190,7 @@ const related = place ? siblings.map((entry) => ({
           <h1 class="max-w-4xl text-[clamp(2rem,5.4vw,4.2rem)] leading-[1.02] text-[var(--moss-deep)]">{a.h1}</h1>
           <p class="mt-4 text-xs font-bold uppercase tracking-[.18em] text-[#7c6d57]">{a.updatedLabel}: <time datetime={article.dateModified}>{article.dateModified}</time></p>
           <p class="lede mt-6 max-w-3xl">{details?.type ?? a.intro}</p>
+          {isCebuWalkingGuide && <CebuWalkingTour {locale} />}
           {place && (
             <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a class="rounded-full border border-[var(--moss)] px-5 py-2.5 text-sm font-bold text-[var(--moss)] hover:bg-[var(--moss)] hover:text-white" href={mapPath(place)} aria-label={`${labels.map} · ${a.h1}`}>{labels.map} ↗</a>
@@ -213,6 +210,13 @@ const related = place ? siblings.map((entry) => ({
               <img src={article.image} alt={imageAlt} class="h-full w-full object-cover" fetchpriority="high" />
             </div>
             {place?.image && <figcaption class="mt-2 text-xs text-[#5f665d]">{labels.photoCredit} · <a class="underline" href={place.image.url}>{place.image.credit}</a></figcaption>}
+            {isCebuWalkingGuide && (
+              <figcaption class="mt-2 text-xs text-[#5f665d]">
+                {labels.photoCredit} · © <a class="underline" href="https://commons.wikimedia.org/wiki/User:Seav">Eugene Alvin Villar (seav)</a>, 2015
+                · <a class="underline" href="https://commons.wikimedia.org/wiki/File:Fort_San_Pedro_interior_8.jpg">Fort San Pedro interior 8.jpg</a>
+                · <a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+              </figcaption>
+            )}
           </figure>
         )}
 
@@ -337,6 +341,7 @@ const related = place ? siblings.map((entry) => ({
         <div>
           <div class="flex items-center gap-3"><img src="/brand/logo-mark.svg" alt="" width="46" height="46" /><div><div class="heritage-serif text-xl font-bold">{t.footer.title}</div><div class="mt-1 text-[10px] font-bold uppercase tracking-[.18em] text-white/45">{t.footer.subtitle}</div></div></div>
           <p class="mt-5 max-w-2xl text-xs leading-6 text-white/48">{t.footer.disclaimer}</p>
+          <AnalyticsPreferences {locale} />
         </div>
         <a href={homePath} class="text-sm font-bold text-[#e6c989]">{t.footer.backToTop}</a>
       </div>

@@ -1,4 +1,5 @@
 ---
+import AnalyticsPreferences from './AnalyticsPreferences.astro';
 import '../styles/global.css';
 import { translations, type Locale } from '../i18n/translations';
 import { articles, articlePath } from '../i18n/articles';
@@ -184,13 +185,6 @@ const itineraryLabels = JSON.stringify({
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP');
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">{t.nav.skipToContent}</a>
@@ -608,6 +602,7 @@ const itineraryLabels = JSON.stringify({
         <div>
           <div class="flex items-center gap-3"><img src="/brand/logo-mark.svg" alt="" width="46" height="46" /><div><div class="heritage-serif text-xl font-bold">{t.footer.title}</div><div class="mt-1 text-[10px] font-bold uppercase tracking-[.18em] text-white/45">{t.footer.subtitle}</div></div></div>
           <p class="mt-5 max-w-2xl text-xs leading-6 text-white/48">{t.footer.disclaimer}</p>
+          <AnalyticsPreferences {locale} />
           <details class="mt-4 text-xs text-white/50"><summary class="cursor-pointer font-bold text-white/65">{t.footer.creditsSummary}</summary><p class="mt-2 max-w-3xl leading-5">{t.footer.creditsText}</p></details>
         </div>
         <a href="#top" class="text-sm font-bold text-[#e6c989]">{t.footer.backToTop}</a>

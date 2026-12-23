@@ -1,0 +1,61 @@
+---
+import type { Locale } from '../i18n/translations';
+
+const { locale } = Astro.props as { locale: Locale };
+const tourUrl = 'https://www.viator.com/tours/Cebu/Walk-Cebu-What-AI-Cant-Feel-You-Will/d5172-5588337P1?pid=P00339361&mcid=42383&medium=link&campaign=fortsanpedrocebu';
+const copy = {
+  en: {
+    heading: 'Explore downtown Cebu with a guide',
+    tour: 'This paid walking tour includes admission to Fort San Pedro. The itinerary lists the National Museum of the Philippines – Cebu, Colon Street, the Santo Niño Basilica, Magellan’s Cross and Carbon Market. Check the itinerary, duration and meeting point for your chosen departure on Viator.',
+    button: 'View the Cebu walking tour',
+    disclosure: 'We may earn a commission if you book through this link.',
+    selfGuided: 'The self-guided route below is free to follow without a booking. Individual attractions may charge admission.',
+    privacy: 'Viator privacy policy',
+    weather: 'Cebu weather forecast (PAGASA)'
+  },
+  fil: {
+    heading: 'Libutin ang sentro ng Cebu kasama ang gabay',
+    tour: 'Kasama sa bayad na walking tour ang pagpasok sa Fort San Pedro. Kabilang sa nakalistang ruta ang National Museum of the Philippines – Cebu, Colon Street, Basilica ng Santo Niño, Krus ni Magellan at Carbon Market. Sa Viator, tingnan ang ruta, tagal at tagpuan para sa napili mong iskedyul.',
+    button: 'Tingnan ang walking tour sa Cebu',
+    disclosure: 'Maaari kaming kumita ng komisyon kung magbu-book ka gamit ang link na ito.',
+    selfGuided: 'Libre mong masusundan ang ruta sa ibaba nang walang booking. May ilang pasyalan na may bayad sa pagpasok.',
+    privacy: 'Patakaran sa privacy ng Viator',
+    weather: 'Taya ng panahon sa Cebu (PAGASA)'
+  },
+  ja: {
+    heading: 'ガイドと歩くセブ旧市街',
+    tour: 'この有料のウォーキングツアーには、サンペドロ要塞の入場料が含まれます。フィリピン国立博物館セブ館、コロン通り、サント・ニーニョ教会、マゼランクロス、カルボン市場が行程に掲載されています。参加する回の行程・所要時間・集合場所はViatorでご確認ください。',
+    button: 'セブの徒歩ツアーを見る',
+    disclosure: 'このリンクから予約すると、当サイトが紹介料を受け取る場合があります。',
+    selfGuided: '下記のルートは予約不要で自由に歩けます。施設によっては別途入場料がかかります。',
+    privacy: 'Viatorのプライバシーポリシー',
+    weather: 'セブの天気予報（PAGASA）'
+  },
+  zh: {
+    heading: '跟著導遊步行探索宿霧市區',
+    tour: '這趟付費步行導覽包含聖佩德羅堡門票。行程列有菲律賓國家博物館宿霧分館、科隆街、聖嬰聖殿、麥哲倫十字架和卡爾邦市場。請在 Viator 查看所選場次的路線、所需時間和集合地點。',
+    button: '查看宿霧步行導覽',
+    disclosure: '若你透過此連結預訂，本站可能獲得佣金。',
+    selfGuided: '下方自助路線可免費參考，無須預訂。部分景點可能另收入場費。',
+    privacy: 'Viator 隱私政策',
+    weather: '宿霧天氣預報（PAGASA）'
+  }
+}[locale];
+---
+
+<section class="fort-card mt-8 max-w-3xl p-5 sm:p-7" aria-labelledby="cebu-walking-tour">
+  <h2 id="cebu-walking-tour" class="mt-0 text-2xl text-[var(--moss-deep)]">{copy.heading}</h2>
+  <p class="mt-3 leading-7 text-[#4d534a]">{copy.tour}</p>
+  <p id="cebu-walking-tour-disclosure" class="mt-4 text-sm font-semibold text-[var(--moss-deep)]">{copy.disclosure}</p>
+  <a
+    class="mt-2 inline-flex min-h-[64px] w-full items-center justify-center rounded-full bg-[var(--moss-deep)] px-4 py-2.5 text-center text-[18px] leading-tight font-extrabold text-white hover:bg-[var(--moss)] focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[var(--moss-deep)] md:w-auto md:min-w-[280px]"
+    href={tourUrl}
+    rel="sponsored noopener"
+    aria-describedby="cebu-walking-tour-disclosure"
+  >{copy.button}</a>
+  <p class="mt-4 text-sm leading-6 text-[#4d534a]">{copy.selfGuided}</p>
+  <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--moss)] underline">
+    <li><a href="https://www.viator.com/support/privacyPolicy">{copy.privacy}</a></li>
+    <li><a href="https://www.pagasa.dost.gov.ph/weather/weather-outlook-selected-tourist-areas">{copy.weather}</a></li>
+  </ul>
+</section>
